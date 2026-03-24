@@ -95,18 +95,20 @@ const Results = () => {
         </div>
       )}
 
-      {/* Floating selection bar */}
+      {/* Floating selection bar - centered */}
       {selectedArtworks.length > 0 && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-foreground text-background px-6 py-3 rounded-full shadow-lg flex items-center gap-4 z-50 animate-fade-in">
-          <span className="font-handwritten text-lg">
-            {selectedArtworks.length} {selectedArtworks.length === 1 ? 'artwork' : 'artworks'} selected
-          </span>
-          <button
-            onClick={() => navigate('/route')}
-            className="bg-primary text-primary-foreground px-5 py-2 rounded-full text-sm font-medium hover:opacity-90 transition-opacity flex items-center gap-1"
-          >
-            Plan my route <ArrowRight size={14} />
-          </button>
+        <div className="fixed bottom-6 left-0 right-0 flex justify-center z-50 animate-fade-in px-4">
+          <div className="bg-foreground text-background px-6 py-3 rounded-full shadow-lg flex items-center gap-4">
+            <span className="font-handwritten text-lg">
+              {selectedArtworks.length} {selectedArtworks.length === 1 ? 'artwork' : 'artworks'} selected
+            </span>
+            <button
+              onClick={() => navigate('/route')}
+              className="bg-primary text-primary-foreground px-5 py-2 rounded-full text-sm font-medium hover:opacity-90 transition-opacity flex items-center gap-1"
+            >
+              Plan my route <ArrowRight size={14} />
+            </button>
+          </div>
         </div>
       )}
     </div>
