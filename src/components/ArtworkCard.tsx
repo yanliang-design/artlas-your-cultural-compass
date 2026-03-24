@@ -1,4 +1,4 @@
-import { Check, Plus, MapPin } from 'lucide-react';
+import { Check, Plus, MapPin, ArrowRight } from 'lucide-react';
 import type { Artwork } from '@/data/mockData';
 
 interface ArtworkCardProps {
@@ -29,12 +29,22 @@ const ArtworkCard = ({ artwork, isSelected, onToggle, onContinue, index = 0 }: A
       />
 
       {/* Image */}
-      <div className="aspect-[4/3] overflow-hidden">
+      <div className="aspect-[4/3] overflow-hidden relative">
         <img
           src={artwork.image}
           alt={artwork.title}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
+        {/* Continue from here - overlay on image for visibility */}
+        {onContinue && (
+          <button
+            onClick={(e) => { e.stopPropagation(); onContinue(); }}
+            className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-foreground/80 to-transparent px-4 py-3 flex items-center justify-between text-background opacity-0 group-hover:opacity-100 transition-all duration-300"
+          >
+            <span className="font-handwritten text-base font-medium">Continue from here</span>
+            <ArrowRight size={16} />
+          </button>
+        )}
       </div>
 
       {/* Content */}
@@ -76,15 +86,6 @@ const ArtworkCard = ({ artwork, isSelected, onToggle, onContinue, index = 0 }: A
         <p className="text-xs text-muted-foreground flex items-center gap-1">
           <MapPin size={10} /> {artwork.museum}
         </p>
-
-        {onContinue && (
-          <button
-            onClick={(e) => { e.stopPropagation(); onContinue(); }}
-            className="w-full mt-2 text-sm font-handwritten text-base font-medium text-primary hover:text-primary/80 transition-colors"
-          >
-            Continue from here →
-          </button>
-        )}
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Check } from 'lucide-react';
+import { ArrowLeft, Check, Sparkles } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { feelings, themes, types } from '@/data/mockData';
 import { Button } from '@/components/ui/button';
@@ -17,6 +17,8 @@ const Keywords = () => {
   const { preferences, setPreferences } = useApp();
   const current = keywordConfig[category] || keywordConfig.feeling;
   const selected = preferences[current.key];
+
+  const totalSelected = preferences.feelings.length + preferences.themes.length + preferences.types.length;
 
   const toggleKeyword = (keyword: string) => {
     const updated = selected.includes(keyword)
@@ -74,16 +76,22 @@ const Keywords = () => {
         })}
       </div>
 
-      {selected.length > 0 && (
-        <div className="text-center animate-fade-in">
-          <p className="font-handwritten text-lg text-muted-foreground mb-4">
-            {selected.length} {selected.length === 1 ? 'keyword' : 'keywords'} selected ✦
+      {/* Discover CTA - always visible, disabled when nothing selected */}
+      <div className="text-center">
+        {totalSelected > 0 && (
+          <p className="font-handwritten text-lg text-muted-foreground mb-4 animate-fade-in">
+            {totalSelected} {totalSelected === 1 ? 'keyword' : 'keywords'} selected ✦
           </p>
-          <Button onClick={() => navigate('/')} className="bg-primary text-primary-foreground hover:bg-primary/90 px-8">
-            Back to search
-          </Button>
-        </div>
-      )}
+        )}
+        <Button
+          onClick={() => navigate('/results')}
+          disabled={totalSelected === 0}
+          className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 h-12 text-base rounded-xl font-medium"
+        >
+          <Sparkles size={16} className="mr-2" />
+          Discover art for me
+        </Button>
+      </div>
     </div>
   );
 };
