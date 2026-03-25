@@ -40,7 +40,7 @@ const ArtworkCard = ({ artwork, isSelected, onToggle, onContinue, index = 0, isE
         <img
           src={artwork.image}
           alt={artwork.title}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04] sticker-img"
         />
         {/* Select button */}
         <button
@@ -55,17 +55,17 @@ const ArtworkCard = ({ artwork, isSelected, onToggle, onContinue, index = 0, isE
         </button>
       </div>
 
-      {/* Content — clear hierarchy */}
+      {/* Content */}
       <div className="p-4 space-y-1.5">
-        <h3 className="font-hand text-xl font-semibold leading-tight">{artwork.title}</h3>
+        <h3 className="font-hand text-lg font-semibold leading-tight">{artwork.title}</h3>
         <p className="text-sm text-muted-foreground font-body">{artwork.artist}, {artwork.year}</p>
         <p className="text-xs text-muted-foreground flex items-center gap-1 font-body">
           <MapPin size={10} /> {artwork.museum}
         </p>
 
         {/* Why this matched */}
-        <p className="text-sm text-foreground/70 leading-relaxed pt-2 border-t border-border font-body italic">
-          {artwork.whyAppeared}
+        <p className="text-xs text-foreground/70 leading-relaxed pt-2 border-t border-border font-body italic">
+          💡 {artwork.whyAppeared}
         </p>
 
         {/* Tags */}
@@ -78,18 +78,18 @@ const ArtworkCard = ({ artwork, isSelected, onToggle, onContinue, index = 0, isE
         </div>
       </div>
 
-      {/* Similar nearby — prominent bottom bar */}
+      {/* Similar nearby */}
       {onContinue && (
         <button
           onClick={(e) => { e.stopPropagation(); onContinue(); }}
-          className={`w-full flex items-center justify-center gap-2 text-sm font-medium py-3 border-t transition-colors font-hand text-base ${
+          className={`w-full flex items-center justify-center gap-2 text-sm font-medium py-3 border-t transition-colors font-hand ${
             isExpanded
               ? 'bg-primary/10 text-primary border-primary/20'
               : 'bg-secondary/50 text-muted-foreground border-border hover:bg-primary/5 hover:text-primary'
           }`}
         >
           <Sparkles size={13} />
-          {isExpanded ? 'Showing similar nearby ↓' : 'Find similar nearby'}
+          {isExpanded ? '🔽 Showing similar nearby ↓' : '🔍 Show similar nearby'}
         </button>
       )}
     </div>

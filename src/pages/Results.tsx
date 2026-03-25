@@ -47,7 +47,7 @@ const Results = () => {
             <button
               key={m}
               onClick={() => { setMode(m); setExpandedArtwork(null); }}
-              className={`px-5 py-2.5 font-hand text-lg font-medium transition-all border-b-2 -mb-px ${
+              className={`px-5 py-2.5 font-hand text-base font-medium transition-all border-b-2 -mb-px ${
                 mode === m
                   ? 'border-primary text-foreground'
                   : 'border-transparent text-muted-foreground hover:text-foreground'
@@ -85,7 +85,7 @@ const Results = () => {
         <div ref={nearbyRef} className="animate-fade-in note-card mb-8">
           <div className="flex items-start justify-between mb-4">
             <div>
-              <p className="editorial-label mb-1">Similar works nearby</p>
+              <p className="editorial-label mb-1">🔍 Similar works nearby</p>
               <h3 className="font-hand text-2xl font-semibold">{expandedArtwork.museum}</h3>
               <p className="text-sm text-muted-foreground mt-1 font-body">
                 Other works at this venue that match your taste — add them to your route.
@@ -113,12 +113,12 @@ const Results = () => {
       {selectedArtworks.length > 0 && (
         <div className="fixed bottom-6 left-0 right-0 flex justify-center z-50 animate-fade-in px-4">
           <div className="bg-foreground text-background px-5 py-3 rounded-xl shadow-lg flex items-center gap-4">
-            <span className="text-sm font-hand text-lg">
-              {selectedArtworks.length} {selectedArtworks.length === 1 ? 'artwork' : 'artworks'} picked
+            <span className="text-sm font-hand">
+              🎯 {selectedArtworks.length} {selectedArtworks.length === 1 ? 'artwork' : 'artworks'} picked
             </span>
             <button
               onClick={() => navigate('/route')}
-              className="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors flex items-center gap-1.5 font-hand text-base"
+              className="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors flex items-center gap-1.5 font-hand"
             >
               Plan my route <ArrowRight size={13} />
             </button>
