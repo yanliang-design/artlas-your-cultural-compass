@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Clock, MapPin, Download, Share2, Heart, Footprints, Eye, Train } from 'lucide-react';
+import { ArrowLeft, Clock, MapPin, Download, Share2, Heart, Eye, Footprints, Train } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
@@ -17,20 +17,11 @@ const durations = [
 
 const dwellTimes: Record<string, string> = { '1h': '45 min', '2-3h': '50 min', 'half': '40 min', 'full': '35 min' };
 
-const routeVibes: Record<string, { highlights: string; avoids: string; vibe: string }> = {
-  '1h': { highlights: 'Top picks only', avoids: 'Long walks', vibe: 'Quick cultural fix ☕' },
-  '2-3h': { highlights: 'A thoughtful selection', avoids: 'Rushing', vibe: 'A proper art afternoon 🎨' },
-  'half': { highlights: 'Rich exploration with pauses', avoids: 'Exhaustion', vibe: 'Deep but comfortable 📖' },
-  'full': { highlights: 'Everything you selected', avoids: 'Nothing!', vibe: 'Complete immersion 🌊' },
-};
-
-const stopRotations = ['rotate-[-0.5deg]', 'rotate-[0.3deg]', 'rotate-[-0.3deg]', 'rotate-[0.6deg]', 'rotate-[-0.4deg]'];
-
 const RoutePage = () => {
   const navigate = useNavigate();
   const { selectedArtworks, saveRoute, clearSelection } = useApp();
   const { toast } = useToast();
-  const [selectedDuration, setSelectedDuration] = useState('1h');
+  const [selectedDuration, setSelectedDuration] = useState('2-3h');
   const [saved, setSaved] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
 
@@ -46,14 +37,6 @@ const RoutePage = () => {
   const maxStops = selectedDuration === '1h' ? 1 : selectedDuration === '2-3h' ? 2 : selectedDuration === 'half' ? 3 : museumGroups.length;
   const routeStops = museumGroups.slice(0, maxStops);
   const totalArtworks = routeStops.reduce((sum, [, arts]) => sum + arts.length, 0);
-
-  const summaries = durations.map(d => {
-    const max = d.key === '1h' ? 1 : d.key === '2-3h' ? 2 : d.key === 'half' ? 3 : museumGroups.length;
-    const stops = museumGroups.slice(0, max);
-    const arts = stops.reduce((s, [, a]) => s + a.length, 0);
-    const vibe = routeVibes[d.key];
-    return { ...d, stops: stops.length, artworks: arts, ...vibe };
-  });
 
   const buildRoute = (): SavedRoute => ({
     id: Date.now().toString(),
@@ -77,13 +60,13 @@ const RoutePage = () => {
   const handleSave = () => {
     saveRoute(buildRoute());
     setSaved(true);
-    toast({ title: 'Route saved ♡', description: 'Find it in your Saved routes.' });
+    toast({ title: 'Route saved', description: 'Find it in your saved routes.' });
   };
 
   const handleDownload = () => {
     try {
       generateRoutePDF(buildRoute(), selectedDuration);
-      toast({ title: 'PDF downloaded 📄', description: 'Your itinerary is ready.' });
+      toast({ title: 'PDF downloaded', description: 'Your itinerary is ready.' });
     } catch {
       toast({ title: 'Download failed', description: 'Please try again.' });
     }
@@ -92,9 +75,8 @@ const RoutePage = () => {
   if (selectedArtworks.length === 0) {
     return (
       <div className="min-h-[calc(100vh-3.5rem)] flex flex-col items-center justify-center px-4 text-center">
-        <p className="text-5xl mb-4">🖼️</p>
-        <h1 className="font-hand text-3xl font-bold mb-3">No artworks selected</h1>
-        <p className="text-muted-foreground mb-6 text-sm font-body">Go back and pick art that interests you.</p>
+        <h1 className="font-display text-2xl font-semibold mb-3">No artworks selected</h1>
+        <p className="text-muted-foreground mb-6 text-sm">Go back and pick art that interests you.</p>
         <Button onClick={() => navigate('/results')}>Discover artworks</Button>
       </div>
     );
@@ -102,6 +84,7 @@ const RoutePage = () => {
 
   let currentMinutes = 10 * 60;
   const route = buildRoute();
+  const dateStr = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 
   return (
     <div className="min-h-[calc(100vh-3.5rem)] px-4 py-8 max-w-3xl mx-auto">
@@ -110,90 +93,75 @@ const RoutePage = () => {
       </button>
 
       {/* Header */}
-      <div className="mb-10 text-center">
+      <div className="mb-10">
         <p className="editorial-label mb-3">Your Itinerary</p>
-        <h1 className="font-hand text-4xl md:text-5xl font-bold mb-2">My Cultural Route 📍</h1>
-        <p className="text-muted-foreground text-sm font-body">
-          {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
-        </p>
+        <h1 className="font-display text-3xl md:text-4xl font-semibold mb-2 tracking-tight">My Cultural Route</h1>
+        <p className="text-muted-foreground text-sm">{dateStr}</p>
       </div>
 
       {/* Duration tabs */}
-      <div className="flex justify-center mb-8">
-        <div className="inline-flex border-b border-border">
-          {durations.map((d) => (
-            <button
-              key={d.key}
-              onClick={() => setSelectedDuration(d.key)}
-              className={`px-5 py-2.5 font-hand text-base font-medium transition-all border-b-2 -mb-px ${
-                selectedDuration === d.key
-                  ? 'border-primary text-foreground'
-                  : 'border-transparent text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              {d.label}
-            </button>
-          ))}
-        </div>
+      <div className="flex gap-1 mb-8 bg-secondary rounded-lg p-0.5 max-w-md">
+        {durations.map((d) => (
+          <button
+            key={d.key}
+            onClick={() => setSelectedDuration(d.key)}
+            className={`flex-1 px-3 py-2 text-sm font-medium transition-all rounded-md ${
+              selectedDuration === d.key
+                ? 'bg-card text-foreground shadow-sm'
+                : 'text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            {d.label}
+          </button>
+        ))}
       </div>
 
-      {/* Route summary — read-only, no editing */}
-      <div className="mb-8">
-        {summaries.filter(s => s.key === selectedDuration).map((s) => (
-          <div key={s.key} className="note-card">
-            <div className="grid grid-cols-3 gap-4 text-center mb-4">
-              <div>
-                <span className="font-hand text-2xl font-bold block">🏛️ {routeStops.length}</span>
-                <span className="text-xs text-muted-foreground font-body">{routeStops.length === 1 ? 'Venue' : 'Venues'}</span>
-              </div>
-              <div>
-                <span className="font-hand text-2xl font-bold block">🎨 {totalArtworks}</span>
-                <span className="text-xs text-muted-foreground font-body">Artworks</span>
-              </div>
-              <div>
-                <span className="font-hand text-2xl font-bold block">⏱️ {s.label}</span>
-                <span className="text-xs text-muted-foreground font-body">Duration</span>
-              </div>
-            </div>
-            <div className="border-t border-border pt-4 space-y-1.5">
-              <p className="text-sm font-body"><span className="text-muted-foreground mr-2">✦</span>{s.highlights}</p>
-              <p className="text-sm font-body"><span className="text-muted-foreground mr-2">✗</span>{s.avoids}</p>
-              <p className="text-sm text-muted-foreground font-hand mt-2">{s.vibe}</p>
-            </div>
-          </div>
-        ))}
+      {/* Route summary */}
+      <div className="grid grid-cols-3 gap-4 mb-8 p-5 bg-card border border-border rounded-lg">
+        <div className="text-center">
+          <span className="font-display text-2xl font-semibold block">{routeStops.length}</span>
+          <span className="text-xs text-muted-foreground">{routeStops.length === 1 ? 'Venue' : 'Venues'}</span>
+        </div>
+        <div className="text-center">
+          <span className="font-display text-2xl font-semibold block">{totalArtworks}</span>
+          <span className="text-xs text-muted-foreground">Artworks</span>
+        </div>
+        <div className="text-center">
+          <span className="font-display text-2xl font-semibold block">{durations.find(d => d.key === selectedDuration)?.label}</span>
+          <span className="text-xs text-muted-foreground">Duration</span>
+        </div>
       </div>
 
       <div className="editorial-divider mb-8" />
 
-      {/* Itinerary — diary spread */}
-      <div className="space-y-0 relative animate-fade-in">
+      {/* Timeline itinerary */}
+      <div className="relative animate-fade-in">
+        {/* Vertical line */}
+        <div className="absolute left-[18px] top-0 bottom-0 w-px bg-border" />
+
         {routeStops.map(([museum, artworks], stopIndex) => {
           const stopStartMinutes = currentMinutes;
-          const rotation = stopRotations[stopIndex % stopRotations.length];
 
           return (
-            <div key={museum}>
-              {/* Stop header */}
-              <div className={`${rotation} mb-5 note-card hover:rotate-0 transition-transform`}>
-                <div className="flex items-start gap-4">
-                  <div className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-hand text-base font-bold flex-shrink-0">
-                    {stopIndex + 1}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-hand text-xl font-bold">📌 {museum}</h3>
-                    <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5 font-body">
-                      <MapPin size={10} /> {artworks[0].museumAddress}
-                    </p>
-                    <p className="text-xs text-muted-foreground mt-0.5 font-body">
-                      <Clock size={10} className="inline mr-1" />{dwellTimes[selectedDuration]} suggested · {artworks.length} works
-                    </p>
-                  </div>
+            <div key={museum} className="relative mb-10 last:mb-0">
+              {/* Timeline node */}
+              <div className="flex items-start gap-4 mb-4">
+                <div className="relative z-10 w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-semibold flex-shrink-0">
+                  {stopIndex + 1}
+                </div>
+                <div className="flex-1 min-w-0 pt-1">
+                  <h3 className="font-display text-lg font-semibold">{museum}</h3>
+                  <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
+                    <MapPin size={10} /> {artworks[0].museumAddress}
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    <Clock size={10} className="inline mr-1" />{dwellTimes[selectedDuration]} suggested · {artworks.length} {artworks.length === 1 ? 'work' : 'works'}
+                  </p>
                 </div>
               </div>
 
               {/* Artwork cards */}
-              <div className="ml-4 sm:ml-8 space-y-4 mb-6 pl-4 border-l-2 border-dashed border-border">
+              <div className="ml-[42px] space-y-3 mb-4">
                 {artworks.map((artwork, i) => {
                   const artworkStart = stopStartMinutes + i * parseInt(artwork.viewingTime || '10');
                   const timeStr = `${Math.floor(artworkStart / 60)}:${String(artworkStart % 60).padStart(2, '0')}`;
@@ -204,19 +172,19 @@ const RoutePage = () => {
                   return (
                     <div
                       key={artwork.id}
-                      className="bg-card border border-border rounded-xl overflow-hidden hover:shadow-sm transition-all hover:-translate-y-0.5"
+                      className="bg-card border border-border rounded-lg overflow-hidden hover:shadow-sm transition-all"
                     >
                       <div className="flex gap-0">
-                        <div className="w-28 sm:w-36 flex-shrink-0 relative">
-                          <img src={artwork.image} alt={artwork.title} className="w-full h-full object-cover sticker-img" />
-                          <span className="absolute bottom-1.5 left-1.5 text-[10px] font-hand bg-background/80 backdrop-blur-sm px-2 py-0.5 rounded text-muted-foreground">
-                            🕐 {timeStr}
+                        <div className="w-24 sm:w-32 flex-shrink-0 relative">
+                          <img src={artwork.image} alt={artwork.title} className="w-full h-full object-cover" />
+                          <span className="absolute bottom-1.5 left-1.5 text-[10px] bg-background/80 backdrop-blur-sm px-1.5 py-0.5 rounded-sm text-muted-foreground font-medium">
+                            {timeStr}
                           </span>
                         </div>
                         <div className="flex-1 p-3 sm:p-4 min-w-0 space-y-1">
-                          <h4 className="font-hand text-lg font-semibold leading-tight">{artwork.title}</h4>
-                          <p className="text-xs text-muted-foreground font-body">{artwork.artist}, {artwork.year}</p>
-                          <div className="flex items-center gap-3 text-xs text-muted-foreground font-body">
+                          <h4 className="font-display text-base font-semibold leading-tight">{artwork.title}</h4>
+                          <p className="text-xs text-muted-foreground">{artwork.artist}, {artwork.year}</p>
+                          <div className="flex items-center gap-3 text-xs text-muted-foreground">
                             <span className="flex items-center gap-1">
                               <Eye size={10} /> {artwork.viewingTime || '10 min'}
                             </span>
@@ -226,8 +194,8 @@ const RoutePage = () => {
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-muted-foreground leading-relaxed italic pt-1.5 border-t border-border mt-1.5 font-body">
-                            💬 {artwork.whyAppeared}
+                          <p className="text-xs text-muted-foreground leading-relaxed italic pt-1.5 border-t border-border mt-1.5">
+                            {artwork.whyAppeared}
                           </p>
                         </div>
                       </div>
@@ -236,12 +204,12 @@ const RoutePage = () => {
                 })}
               </div>
 
-              {/* Transport */}
+              {/* Transport connector */}
               {stopIndex < routeStops.length - 1 && (
-                <div className="ml-4 sm:ml-8 flex items-center gap-3 py-3 mb-4 pl-4">
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground bg-secondary/80 px-3 py-1.5 rounded-full font-hand">
+                <div className="ml-[42px] flex items-center gap-2 py-2 mb-2">
+                  <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-secondary px-3 py-1.5 rounded-full">
                     {stopIndex % 2 === 0 ? <Footprints size={12} /> : <Train size={12} />}
-                    <span>{stopIndex % 2 === 0 ? '🚶 Walk' : '🚇 Subway'} · ~{8 + stopIndex * 4} min</span>
+                    <span>{stopIndex % 2 === 0 ? 'Walk' : 'Subway'} · ~{8 + stopIndex * 4} min</span>
                   </div>
                 </div>
               )}
@@ -251,18 +219,18 @@ const RoutePage = () => {
       </div>
 
       {/* Actions */}
-      <div className="editorial-divider mt-8 mb-6" />
+      <div className="editorial-divider mt-10 mb-6" />
       <div className="flex flex-wrap gap-3 justify-center mb-8">
-        <Button onClick={handleSave} disabled={saved} variant={saved ? 'secondary' : 'default'} className="font-hand text-sm">
-          <Heart size={15} className="mr-1.5" />
-          {saved ? 'Saved ♡' : 'Save route'}
+        <Button onClick={handleSave} disabled={saved} variant={saved ? 'secondary' : 'default'} size="sm">
+          <Heart size={14} className="mr-1.5" />
+          {saved ? 'Saved' : 'Save route'}
         </Button>
-        <Button variant="outline" onClick={() => setShareOpen(true)} className="font-hand text-sm">
-          <Share2 size={15} className="mr-1.5" />
+        <Button variant="outline" size="sm" onClick={() => setShareOpen(true)}>
+          <Share2 size={14} className="mr-1.5" />
           Share
         </Button>
-        <Button variant="outline" onClick={handleDownload} className="font-hand text-sm">
-          <Download size={15} className="mr-1.5" />
+        <Button variant="outline" size="sm" onClick={handleDownload}>
+          <Download size={14} className="mr-1.5" />
           Download PDF
         </Button>
       </div>
@@ -270,7 +238,7 @@ const RoutePage = () => {
       <div className="text-center pb-8">
         <button
           onClick={() => { clearSelection(); navigate('/'); }}
-          className="text-sm text-muted-foreground hover:text-foreground transition-colors font-hand"
+          className="text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
           Start a new route →
         </button>
