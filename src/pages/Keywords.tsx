@@ -4,9 +4,9 @@ import { useApp } from '@/context/AppContext';
 import { feelings, themes, types } from '@/data/mockData';
 
 const keywordConfig = {
-  feeling: { items: feelings, key: 'feelings' as const, title: 'How should it feel? ✨', subtitle: 'Pick moods that resonate.' },
-  theme: { items: themes, key: 'themes' as const, title: 'What stories interest you? 🎭', subtitle: 'Choose subjects that spark curiosity.' },
-  type: { items: types, key: 'types' as const, title: 'What kind of art? 🖼️', subtitle: 'Pick the mediums you love.' },
+  feeling: { items: feelings, key: 'feelings' as const, title: 'How should it feel?', subtitle: 'Pick moods that resonate with you.' },
+  theme: { items: themes, key: 'themes' as const, title: 'What stories interest you?', subtitle: 'Choose subjects that spark curiosity.' },
+  type: { items: types, key: 'types' as const, title: 'What kind of art?', subtitle: 'Pick the mediums you enjoy.' },
 };
 
 const Keywords = () => {
@@ -34,8 +34,8 @@ const Keywords = () => {
 
       <div className="mb-8">
         <p className="editorial-label mb-3">{category}</p>
-        <h1 className="font-hand text-3xl md:text-4xl font-bold mb-2">{current.title}</h1>
-        <p className="text-muted-foreground text-sm font-body">{current.subtitle}</p>
+        <h1 className="font-display text-2xl md:text-3xl font-semibold mb-2 tracking-tight">{current.title}</h1>
+        <p className="text-muted-foreground text-sm">{current.subtitle}</p>
       </div>
 
       {/* Category tabs */}
@@ -44,7 +44,7 @@ const Keywords = () => {
           <button
             key={key}
             onClick={() => navigate(`/keywords?category=${key}`, { replace: true })}
-            className={`px-4 py-2.5 text-sm font-medium transition-all capitalize border-b-2 -mb-px font-hand text-base ${
+            className={`px-4 py-2.5 text-sm font-medium transition-all capitalize border-b-2 -mb-px ${
               category === key ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'
             }`}
           >
@@ -79,11 +79,11 @@ const Keywords = () => {
         <button
           onClick={() => navigate('/results')}
           disabled={totalSelected === 0}
-          className="w-full flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 h-12 rounded-xl text-sm font-medium disabled:opacity-30 disabled:cursor-not-allowed hover:bg-primary/90 transition-colors shadow-sm font-hand text-base"
+          className="w-full flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 h-12 rounded-lg text-sm font-medium disabled:opacity-30 disabled:cursor-not-allowed hover:bg-primary/90 transition-colors shadow-sm"
         >
           <Search size={15} />
           Discover art for me
-          {totalSelected > 0 && <span className="opacity-70">· {totalSelected} picked</span>}
+          {totalSelected > 0 && <span className="opacity-70">· {totalSelected} selected</span>}
         </button>
       </div>
     </div>

@@ -4,34 +4,34 @@
 
 @layer base {
   :root {
-    --background: 42 30% 96%;
-    --foreground: 25 20% 12%;
-    --card: 40 25% 98%;
-    --card-foreground: 25 20% 12%;
-    --popover: 40 25% 98%;
-    --popover-foreground: 25 20% 12%;
-    --primary: 18 50% 42%;
-    --primary-foreground: 42 40% 97%;
-    --secondary: 38 18% 91%;
-    --secondary-foreground: 25 15% 25%;
-    --muted: 38 12% 92%;
-    --muted-foreground: 25 10% 48%;
-    --accent: 38 20% 88%;
-    --accent-foreground: 25 15% 18%;
-    --destructive: 0 55% 50%;
-    --destructive-foreground: 42 40% 97%;
-    --border: 35 15% 86%;
-    --input: 35 15% 86%;
-    --ring: 18 50% 42%;
-    --radius: 0.75rem;
-    --sidebar-background: 42 20% 95%;
-    --sidebar-foreground: 25 20% 12%;
-    --sidebar-primary: 18 50% 42%;
-    --sidebar-primary-foreground: 42 40% 97%;
-    --sidebar-accent: 38 18% 91%;
-    --sidebar-accent-foreground: 25 20% 12%;
-    --sidebar-border: 35 15% 86%;
-    --sidebar-ring: 18 50% 42%;
+    --background: 40 20% 97%;
+    --foreground: 30 10% 12%;
+    --card: 40 15% 99%;
+    --card-foreground: 30 10% 12%;
+    --popover: 40 15% 99%;
+    --popover-foreground: 30 10% 12%;
+    --primary: 24 40% 38%;
+    --primary-foreground: 40 30% 97%;
+    --secondary: 36 12% 93%;
+    --secondary-foreground: 30 10% 25%;
+    --muted: 36 8% 93%;
+    --muted-foreground: 30 6% 50%;
+    --accent: 36 14% 90%;
+    --accent-foreground: 30 10% 18%;
+    --destructive: 0 50% 48%;
+    --destructive-foreground: 40 30% 97%;
+    --border: 34 10% 88%;
+    --input: 34 10% 88%;
+    --ring: 24 40% 38%;
+    --radius: 0.5rem;
+    --sidebar-background: 40 15% 96%;
+    --sidebar-foreground: 30 10% 12%;
+    --sidebar-primary: 24 40% 38%;
+    --sidebar-primary-foreground: 40 30% 97%;
+    --sidebar-accent: 36 12% 93%;
+    --sidebar-accent-foreground: 30 10% 12%;
+    --sidebar-border: 34 10% 88%;
+    --sidebar-ring: 24 40% 38%;
   }
 
   * {
@@ -40,21 +40,22 @@
 
   body {
     @apply bg-background text-foreground font-body antialiased;
-    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.015'/%3E%3C/svg%3E");
   }
 
   h1, h2, h3 {
-    font-family: 'Caveat', cursive;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: -0.01em;
   }
 
   h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
   }
 }
 
 @layer components {
   .editorial-label {
-    @apply text-xs font-medium uppercase tracking-widest text-muted-foreground font-body;
+    @apply text-[11px] font-medium uppercase tracking-[0.15em] text-muted-foreground font-body;
   }
 
   .editorial-divider {
@@ -62,59 +63,45 @@
   }
 
   .card-elevated {
-    @apply bg-card border border-border rounded-xl;
-    box-shadow: 0 2px 8px hsl(25 20% 12% / 0.04),
-                0 1px 2px hsl(25 20% 12% / 0.02);
+    @apply bg-card border border-border rounded-lg;
+    box-shadow: 0 1px 3px hsl(30 10% 12% / 0.03);
   }
 
   .hover-lift {
     @apply transition-all duration-300;
   }
   .hover-lift:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 20px hsl(25 20% 12% / 0.08);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px hsl(30 10% 12% / 0.06);
   }
 
-  /* Sticker-like image treatment */
   .sticker-img {
-    @apply rounded-lg;
-    box-shadow: 2px 3px 8px hsl(25 20% 12% / 0.1),
-                0 0 0 1px hsl(35 15% 86% / 0.5);
+    @apply rounded-sm;
   }
 
-  /* Tape decoration */
-  .tape-top::before {
-    content: '';
-    @apply absolute -top-2 left-1/2 -translate-x-1/2 w-12 h-4 rounded-sm;
-    background: hsl(42 40% 90% / 0.7);
-    transform: translateX(-50%) rotate(-1deg);
-    z-index: 1;
-  }
-
-  /* Handwritten note style */
   .note-card {
-    @apply bg-card border border-border rounded-xl p-5;
-    background-image: 
-      linear-gradient(hsl(35 15% 86% / 0.3) 1px, transparent 1px);
-    background-size: 100% 28px;
-    background-position: 0 20px;
+    @apply bg-card border border-border rounded-lg p-5;
+  }
+
+  .font-accent {
+    font-family: 'Caveat', cursive;
   }
 }
 
 @layer utilities {
   @keyframes fade-in {
-    0% { opacity: 0; transform: translateY(8px); }
+    0% { opacity: 0; transform: translateY(6px); }
     100% { opacity: 1; transform: translateY(0); }
   }
   .animate-fade-in {
-    animation: fade-in 0.4s ease-out both;
+    animation: fade-in 0.35s ease-out both;
   }
 
   @keyframes float {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-4px) rotate(0.5deg); }
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3px); }
   }
   .animate-float {
-    animation: float 6s ease-in-out infinite;
+    animation: float 5s ease-in-out infinite;
   }
 }

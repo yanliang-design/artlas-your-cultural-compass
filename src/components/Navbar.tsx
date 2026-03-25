@@ -46,14 +46,14 @@ const Navbar = () => {
     <>
       <nav className="sticky top-0 z-50 backdrop-blur-md bg-background/90 border-b border-border">
         <div className="container mx-auto px-4 h-14 flex items-center justify-between">
-          <Link to="/" className="font-hand text-2xl font-bold text-foreground">
-            Artlas 🗺️
+          <Link to="/" className="font-display text-xl font-semibold text-foreground tracking-tight">
+            Artlas
           </Link>
 
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-6">
             <Link
               to="/"
-              className={`flex items-center gap-1.5 text-sm font-medium transition-colors font-hand text-base ${
+              className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${
                 pathname === '/' ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -62,7 +62,7 @@ const Navbar = () => {
             </Link>
             <Link
               to="/favorites"
-              className={`flex items-center gap-1.5 text-sm font-medium transition-colors font-hand text-base ${
+              className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${
                 pathname === '/favorites' ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -79,7 +79,7 @@ const Navbar = () => {
                   onChange={(e) => setCityInput(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter') handleSave(); if (e.key === 'Escape') setEditing(false); }}
                   placeholder="City..."
-                  className="bg-transparent text-xs w-24 sm:w-28 outline-none text-foreground placeholder:text-muted-foreground font-hand text-sm"
+                  className="bg-transparent text-xs w-24 sm:w-28 outline-none text-foreground placeholder:text-muted-foreground"
                 />
                 <button onClick={handleSave} className="text-foreground hover:text-primary transition-colors">
                   <Check size={12} />
@@ -88,7 +88,7 @@ const Navbar = () => {
             ) : (
               <button
                 onClick={handleEdit}
-                className="flex items-center gap-1 text-xs text-muted-foreground bg-secondary px-2.5 py-1.5 rounded-full hover:bg-accent transition-colors group font-hand text-sm"
+                className="flex items-center gap-1 text-xs text-muted-foreground bg-secondary px-2.5 py-1.5 rounded-full hover:bg-accent transition-colors group"
               >
                 <MapPin size={11} />
                 <span>{location?.city || 'Set location'}</span>
@@ -102,17 +102,17 @@ const Navbar = () => {
       <Dialog open={showRefreshModal} onOpenChange={setShowRefreshModal}>
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle className="font-hand text-2xl">Location updated</DialogTitle>
+            <DialogTitle className="font-display text-xl">Location updated</DialogTitle>
           </DialogHeader>
-          <p className="text-sm text-muted-foreground font-body">
+          <p className="text-sm text-muted-foreground">
             You changed your location to <span className="font-medium text-foreground">{pendingCity}</span>. 
-            This may affect your recommendations. Refresh to see updated results?
+            Refresh to see updated results?
           </p>
           <div className="flex gap-3 mt-2">
-            <Button variant="outline" onClick={() => confirmLocationChange(false)} className="flex-1 font-hand text-base">
+            <Button variant="outline" onClick={() => confirmLocationChange(false)} className="flex-1">
               Keep current
             </Button>
-            <Button onClick={() => confirmLocationChange(true)} className="flex-1 font-hand text-base">
+            <Button onClick={() => confirmLocationChange(true)} className="flex-1">
               Refresh results
             </Button>
           </div>
