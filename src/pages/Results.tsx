@@ -22,7 +22,6 @@ const Results = () => {
     ? allArtworks.filter(a => a.museum === expandedArtwork.museum && a.id !== expandedArtwork.id).slice(0, 6)
     : [];
 
-  // Scroll to nearby section when expanded
   useEffect(() => {
     if (expandedArtwork && nearbyRef.current) {
       setTimeout(() => nearbyRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
@@ -37,8 +36,8 @@ const Results = () => {
 
       <div className="max-w-2xl mx-auto text-center mb-8">
         <p className="editorial-label mb-3">Recommendations</p>
-        <h1 className="font-display text-3xl md:text-4xl font-semibold mb-2">Your art awaits</h1>
-        <p className="text-muted-foreground text-sm">Select pieces to build a route.</p>
+        <h1 className="font-hand text-4xl md:text-5xl font-bold mb-2">Your art awaits ✨</h1>
+        <p className="text-muted-foreground text-sm font-body">Select pieces to build your route.</p>
       </div>
 
       {/* Mode switcher */}
@@ -48,7 +47,7 @@ const Results = () => {
             <button
               key={m}
               onClick={() => { setMode(m); setExpandedArtwork(null); }}
-              className={`px-5 py-2.5 text-sm font-medium transition-all border-b-2 -mb-px ${
+              className={`px-5 py-2.5 font-hand text-lg font-medium transition-all border-b-2 -mb-px ${
                 mode === m
                   ? 'border-primary text-foreground'
                   : 'border-transparent text-muted-foreground hover:text-foreground'
@@ -62,10 +61,10 @@ const Results = () => {
 
       {/* Mode description */}
       <div className="max-w-lg mx-auto mb-10 text-center">
-        <p className="text-sm text-muted-foreground leading-relaxed">{modeInfo.whyCard}</p>
+        <p className="text-sm text-muted-foreground leading-relaxed font-body">{modeInfo.whyCard}</p>
       </div>
 
-      {/* Artwork grid — playful collage rhythm */}
+      {/* Artwork grid — playful collage */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
         {filteredArtworks.map((artwork, i) => (
           <div key={artwork.id} className="animate-fade-in" style={{ animationDelay: `${i * 40}ms` }}>
@@ -81,18 +80,18 @@ const Results = () => {
         ))}
       </div>
 
-      {/* Expanded nearby artworks — appears as a clear section below the grid */}
+      {/* Expanded nearby artworks */}
       {expandedArtwork && nearbyArtworks.length > 0 && (
-        <div ref={nearbyRef} className="animate-fade-in bg-secondary/40 rounded-lg p-6 border border-border mb-8">
+        <div ref={nearbyRef} className="animate-fade-in note-card mb-8">
           <div className="flex items-start justify-between mb-4">
             <div>
               <p className="editorial-label mb-1">Similar works nearby</p>
-              <h3 className="font-display text-xl font-semibold">{expandedArtwork.museum}</h3>
-              <p className="text-sm text-muted-foreground mt-1">
+              <h3 className="font-hand text-2xl font-semibold">{expandedArtwork.museum}</h3>
+              <p className="text-sm text-muted-foreground mt-1 font-body">
                 Other works at this venue that match your taste — add them to your route.
               </p>
             </div>
-            <button onClick={() => setExpandedArtwork(null)} className="text-sm text-muted-foreground hover:text-foreground transition-colors px-2 py-1 rounded hover:bg-secondary">
+            <button onClick={() => setExpandedArtwork(null)} className="text-sm text-muted-foreground hover:text-foreground transition-colors px-2 py-1 rounded hover:bg-secondary font-hand">
               Close ×
             </button>
           </div>
@@ -110,16 +109,16 @@ const Results = () => {
         </div>
       )}
 
-      {/* Floating selection bar — centered */}
+      {/* Floating selection bar */}
       {selectedArtworks.length > 0 && (
         <div className="fixed bottom-6 left-0 right-0 flex justify-center z-50 animate-fade-in px-4">
-          <div className="bg-foreground text-background px-5 py-3 rounded-lg shadow-lg flex items-center gap-4">
-            <span className="text-sm font-medium">
-              {selectedArtworks.length} {selectedArtworks.length === 1 ? 'artwork' : 'artworks'} selected
+          <div className="bg-foreground text-background px-5 py-3 rounded-xl shadow-lg flex items-center gap-4">
+            <span className="text-sm font-hand text-lg">
+              {selectedArtworks.length} {selectedArtworks.length === 1 ? 'artwork' : 'artworks'} picked
             </span>
             <button
               onClick={() => navigate('/route')}
-              className="bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm font-medium hover:bg-primary/90 transition-colors flex items-center gap-1.5"
+              className="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors flex items-center gap-1.5 font-hand text-base"
             >
               Plan my route <ArrowRight size={13} />
             </button>

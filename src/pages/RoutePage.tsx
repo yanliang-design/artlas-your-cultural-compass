@@ -18,14 +18,13 @@ const durations = [
 const dwellTimes: Record<string, string> = { '1h': '45 min', '2-3h': '50 min', 'half': '40 min', 'full': '35 min' };
 
 const routeVibes: Record<string, { highlights: string; avoids: string; vibe: string }> = {
-  '1h': { highlights: 'Top picks only — the essentials', avoids: 'Long walks between venues', vibe: 'Quick cultural fix' },
-  '2-3h': { highlights: 'A thoughtful selection across venues', avoids: 'Rushing between stops', vibe: 'A proper art afternoon' },
-  'half': { highlights: 'Rich exploration with breathing room', avoids: 'Exhaustion — built-in pauses', vibe: 'Deep but comfortable' },
-  'full': { highlights: 'Everything you selected, nothing skipped', avoids: 'Nothing — this is the full journey', vibe: 'Complete immersion' },
+  '1h': { highlights: 'Top picks only', avoids: 'Long walks', vibe: 'Quick cultural fix ☕' },
+  '2-3h': { highlights: 'A thoughtful selection', avoids: 'Rushing', vibe: 'A proper art afternoon 🎨' },
+  'half': { highlights: 'Rich exploration with pauses', avoids: 'Exhaustion', vibe: 'Deep but comfortable 📖' },
+  'full': { highlights: 'Everything you selected', avoids: 'Nothing!', vibe: 'Complete immersion 🌊' },
 };
 
-// Slight rotations for diary-like stop cards
-const stopRotations = ['rotate-[-0.4deg]', 'rotate-[0.3deg]', 'rotate-[-0.2deg]', 'rotate-[0.5deg]', 'rotate-[-0.3deg]'];
+const stopRotations = ['rotate-[-0.5deg]', 'rotate-[0.3deg]', 'rotate-[-0.3deg]', 'rotate-[0.6deg]', 'rotate-[-0.4deg]'];
 
 const RoutePage = () => {
   const navigate = useNavigate();
@@ -48,7 +47,6 @@ const RoutePage = () => {
   const maxStops = selectedDuration === '1h' ? 1 : selectedDuration === '2-3h' ? 2 : selectedDuration === 'half' ? 3 : museumGroups.length;
   const routeStops = museumGroups.slice(0, maxStops);
 
-  // Editable artwork count
   const naturalTotal = routeStops.reduce((sum, [, arts]) => sum + arts.length, 0);
   const displayTotal = artworkLimit !== null ? Math.min(artworkLimit, naturalTotal) : naturalTotal;
 
@@ -58,7 +56,6 @@ const RoutePage = () => {
     setArtworkLimit(next);
   };
 
-  // Summary data for each duration
   const summaries = durations.map(d => {
     const max = d.key === '1h' ? 1 : d.key === '2-3h' ? 2 : d.key === 'half' ? 3 : museumGroups.length;
     const stops = museumGroups.slice(0, max);
@@ -89,7 +86,7 @@ const RoutePage = () => {
   const handleSave = () => {
     saveRoute(buildRoute());
     setSaved(true);
-    toast({ title: 'Route saved', description: 'Find it in your Saved routes.' });
+    toast({ title: 'Route saved ♡', description: 'Find it in your Saved routes.' });
   };
 
   const handleDownload = () => {
@@ -104,9 +101,9 @@ const RoutePage = () => {
   if (selectedArtworks.length === 0) {
     return (
       <div className="min-h-[calc(100vh-3.5rem)] flex flex-col items-center justify-center px-4 text-center">
-        <p className="editorial-label mb-4">No selection</p>
-        <h1 className="font-display text-3xl font-semibold mb-3">No artworks selected</h1>
-        <p className="text-muted-foreground mb-6 text-sm">Go back and select art that interests you.</p>
+        <p className="text-4xl mb-4">🖼️</p>
+        <h1 className="font-hand text-3xl font-bold mb-3">No artworks selected</h1>
+        <p className="text-muted-foreground mb-6 text-sm font-body">Go back and pick art that interests you.</p>
         <Button onClick={() => navigate('/results')}>Discover artworks</Button>
       </div>
     );
@@ -121,23 +118,23 @@ const RoutePage = () => {
         <ArrowLeft size={14} /> Back to artworks
       </button>
 
-      {/* Header */}
-      <div className="mb-10">
+      {/* Header — diary-like */}
+      <div className="mb-10 text-center">
         <p className="editorial-label mb-3">Your Itinerary</p>
-        <h1 className="font-display text-3xl md:text-4xl font-semibold mb-2">Cultural Route</h1>
-        <p className="text-muted-foreground text-sm">
+        <h1 className="font-hand text-4xl md:text-5xl font-bold mb-2">My Cultural Route 📍</h1>
+        <p className="text-muted-foreground text-sm font-body">
           {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
         </p>
       </div>
 
-      {/* Duration tabs — clean labels only */}
+      {/* Duration tabs — minimal */}
       <div className="flex justify-center mb-8">
         <div className="inline-flex border-b border-border">
           {durations.map((d) => (
             <button
               key={d.key}
               onClick={() => { setSelectedDuration(d.key); setArtworkLimit(null); }}
-              className={`px-5 py-2.5 text-sm font-medium transition-all border-b-2 -mb-px ${
+              className={`px-5 py-2.5 font-hand text-lg font-medium transition-all border-b-2 -mb-px ${
                 selectedDuration === d.key
                   ? 'border-primary text-foreground'
                   : 'border-transparent text-muted-foreground hover:text-foreground'
@@ -149,43 +146,42 @@ const RoutePage = () => {
         </div>
       </div>
 
-      {/* Route summary cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+      {/* Route summary card */}
+      <div className="mb-8">
         {summaries.filter(s => s.key === selectedDuration).map((s) => (
-          <div key={s.key} className="sm:col-span-2 border border-border rounded-lg p-5 bg-card">
+          <div key={s.key} className="note-card">
             <div className="grid grid-cols-3 gap-4 text-center mb-4">
               <div>
-                <span className="font-display text-2xl font-semibold block">{routeStops.length}</span>
-                <span className="text-xs text-muted-foreground">{routeStops.length === 1 ? 'Venue' : 'Venues'}</span>
+                <span className="font-hand text-3xl font-bold block">{routeStops.length}</span>
+                <span className="text-xs text-muted-foreground font-body">{routeStops.length === 1 ? 'Venue' : 'Venues'}</span>
               </div>
               <div>
-                {/* Editable artwork count */}
                 <div className="flex items-center justify-center gap-2">
                   <button
                     onClick={() => adjustArtworkCount(-1)}
-                    className="w-5 h-5 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
+                    className="w-6 h-6 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
                   >
-                    <Minus size={10} />
+                    <Minus size={11} />
                   </button>
-                  <span className="font-display text-2xl font-semibold">{displayTotal}</span>
+                  <span className="font-hand text-3xl font-bold">{displayTotal}</span>
                   <button
                     onClick={() => adjustArtworkCount(1)}
-                    className="w-5 h-5 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
+                    className="w-6 h-6 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
                   >
-                    <Plus size={10} />
+                    <Plus size={11} />
                   </button>
                 </div>
-                <span className="text-xs text-muted-foreground">Artworks</span>
+                <span className="text-xs text-muted-foreground font-body">Artworks</span>
               </div>
               <div>
-                <span className="font-display text-2xl font-semibold block">{s.label}</span>
-                <span className="text-xs text-muted-foreground">Duration</span>
+                <span className="font-hand text-3xl font-bold block">{s.label}</span>
+                <span className="text-xs text-muted-foreground font-body">Duration</span>
               </div>
             </div>
-            <div className="border-t border-border pt-4 space-y-2">
-              <p className="text-sm text-foreground"><span className="text-muted-foreground mr-2">Highlights:</span>{s.highlights}</p>
-              <p className="text-sm text-foreground"><span className="text-muted-foreground mr-2">Avoids:</span>{s.avoids}</p>
-              <p className="text-sm text-muted-foreground italic">{s.vibe}</p>
+            <div className="border-t border-border pt-4 space-y-1.5">
+              <p className="text-sm font-body"><span className="text-muted-foreground mr-2">✦</span>{s.highlights}</p>
+              <p className="text-sm font-body"><span className="text-muted-foreground mr-2">✗</span>{s.avoids}</p>
+              <p className="text-sm text-muted-foreground font-hand text-base mt-2">{s.vibe}</p>
             </div>
           </div>
         ))}
@@ -193,7 +189,7 @@ const RoutePage = () => {
 
       <div className="editorial-divider mb-8" />
 
-      {/* Itinerary — diary-spread style */}
+      {/* Itinerary — diary spread */}
       <div className="space-y-0 relative animate-fade-in">
         {routeStops.map(([museum, artworks], stopIndex) => {
           const limitedArtworks = artworkLimit
@@ -204,18 +200,18 @@ const RoutePage = () => {
 
           return (
             <div key={museum}>
-              {/* Stop header — diary note style */}
-              <div className={`${rotation} mb-5 bg-card border border-border rounded-lg p-5 hover:rotate-0 transition-transform`}>
+              {/* Stop header — diary note */}
+              <div className={`${rotation} mb-5 note-card hover:rotate-0 transition-transform`}>
                 <div className="flex items-start gap-4">
-                  <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-display text-sm font-semibold flex-shrink-0">
+                  <div className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-hand text-lg font-bold flex-shrink-0">
                     {stopIndex + 1}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-display text-xl font-semibold">{museum}</h3>
-                    <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
+                    <h3 className="font-hand text-2xl font-bold">{museum}</h3>
+                    <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5 font-body">
                       <MapPin size={10} /> {artworks[0].museumAddress}
                     </p>
-                    <p className="text-xs text-muted-foreground mt-0.5">
+                    <p className="text-xs text-muted-foreground mt-0.5 font-body">
                       <Clock size={10} className="inline mr-1" />{dwellTimes[selectedDuration]} suggested · {limitedArtworks.length} works
                     </p>
                   </div>
@@ -234,24 +230,23 @@ const RoutePage = () => {
                   return (
                     <div
                       key={artwork.id}
-                      className="bg-card border border-border rounded-lg overflow-hidden hover:shadow-sm transition-shadow"
+                      className="bg-card border border-border rounded-xl overflow-hidden hover:shadow-sm transition-shadow"
                     >
                       <div className="flex gap-0">
-                        {/* Image — sticker feel */}
+                        {/* Image — sticker */}
                         <div className="w-28 sm:w-36 flex-shrink-0 relative">
                           <img src={artwork.image} alt={artwork.title} className="w-full h-full object-cover" />
-                          {/* Time stamp overlay */}
-                          <span className="absolute bottom-1.5 left-1.5 text-[10px] font-mono bg-background/80 backdrop-blur-sm px-1.5 py-0.5 rounded text-muted-foreground">
+                          <span className="absolute bottom-1.5 left-1.5 text-[10px] font-hand bg-background/80 backdrop-blur-sm px-2 py-0.5 rounded text-muted-foreground text-sm">
                             {timeStr}
                           </span>
                         </div>
 
-                        {/* Details — editorial diary note */}
+                        {/* Details */}
                         <div className="flex-1 p-3 sm:p-4 min-w-0 space-y-1">
-                          <h4 className="font-display text-base font-semibold leading-tight">{artwork.title}</h4>
-                          <p className="text-xs text-muted-foreground">{artwork.artist}, {artwork.year}</p>
+                          <h4 className="font-hand text-lg font-semibold leading-tight">{artwork.title}</h4>
+                          <p className="text-xs text-muted-foreground font-body">{artwork.artist}, {artwork.year}</p>
 
-                          <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                          <div className="flex items-center gap-3 text-xs text-muted-foreground font-body">
                             <span className="flex items-center gap-1">
                               <Eye size={10} /> {artwork.viewingTime || '10 min'}
                             </span>
@@ -262,7 +257,7 @@ const RoutePage = () => {
                             )}
                           </div>
 
-                          <p className="text-xs text-muted-foreground leading-relaxed italic pt-1.5 border-t border-border mt-1.5">
+                          <p className="text-xs text-muted-foreground leading-relaxed italic pt-1.5 border-t border-border mt-1.5 font-body">
                             {artwork.whyAppeared}
                           </p>
                         </div>
@@ -272,10 +267,10 @@ const RoutePage = () => {
                 })}
               </div>
 
-              {/* Transport — dotted line journey feel */}
+              {/* Transport */}
               {stopIndex < routeStops.length - 1 && (
                 <div className="ml-4 sm:ml-8 flex items-center gap-3 py-3 mb-4 pl-4">
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground bg-secondary/80 px-3 py-1.5 rounded-full">
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground bg-secondary/80 px-3 py-1.5 rounded-full font-hand text-sm">
                     {stopIndex % 2 === 0 ? <Footprints size={12} /> : <Train size={12} />}
                     <span>{stopIndex % 2 === 0 ? 'Walk' : 'Subway'} · ~{8 + stopIndex * 4} min</span>
                   </div>
@@ -289,19 +284,15 @@ const RoutePage = () => {
       {/* Actions */}
       <div className="editorial-divider mt-8 mb-6" />
       <div className="flex flex-wrap gap-3 justify-center mb-8">
-        <Button
-          onClick={handleSave}
-          disabled={saved}
-          variant={saved ? 'secondary' : 'default'}
-        >
+        <Button onClick={handleSave} disabled={saved} variant={saved ? 'secondary' : 'default'} className="font-hand text-base">
           <Heart size={15} className="mr-1.5" />
-          {saved ? 'Saved' : 'Save route'}
+          {saved ? 'Saved ♡' : 'Save route'}
         </Button>
-        <Button variant="outline" onClick={() => setShareOpen(true)}>
+        <Button variant="outline" onClick={() => setShareOpen(true)} className="font-hand text-base">
           <Share2 size={15} className="mr-1.5" />
           Share
         </Button>
-        <Button variant="outline" onClick={handleDownload}>
+        <Button variant="outline" onClick={handleDownload} className="font-hand text-base">
           <Download size={15} className="mr-1.5" />
           Download PDF
         </Button>
@@ -310,7 +301,7 @@ const RoutePage = () => {
       <div className="text-center pb-8">
         <button
           onClick={() => { clearSelection(); navigate('/'); }}
-          className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+          className="text-sm text-muted-foreground hover:text-foreground transition-colors font-hand text-base"
         >
           Start a new route →
         </button>
