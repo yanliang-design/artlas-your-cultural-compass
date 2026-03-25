@@ -1,11 +1,12 @@
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Check, Search } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
-import { feelings, themes } from '@/data/mockData';
+import { feelings, themes, types } from '@/data/mockData';
 
 const keywordConfig = {
-  feeling: { items: feelings, key: 'feelings' as const, title: 'How should it feel?', subtitle: 'Pick moods that resonate.' },
-  theme: { items: themes, key: 'themes' as const, title: 'What stories interest you?', subtitle: 'Choose subjects that spark curiosity.' },
+  feeling: { items: feelings, key: 'feelings' as const, title: 'How should it feel? ✨', subtitle: 'Pick moods that resonate.' },
+  theme: { items: themes, key: 'themes' as const, title: 'What stories interest you? 🎭', subtitle: 'Choose subjects that spark curiosity.' },
+  type: { items: types, key: 'types' as const, title: 'What kind of art? 🖼️', subtitle: 'Pick the mediums you love.' },
 };
 
 const Keywords = () => {
@@ -16,7 +17,7 @@ const Keywords = () => {
   const current = keywordConfig[category] || keywordConfig.feeling;
   const selected = preferences[current.key];
 
-  const totalSelected = preferences.feelings.length + preferences.themes.length;
+  const totalSelected = preferences.feelings.length + preferences.themes.length + preferences.types.length;
 
   const toggleKeyword = (keyword: string) => {
     const updated = selected.includes(keyword)
@@ -33,17 +34,17 @@ const Keywords = () => {
 
       <div className="mb-8">
         <p className="editorial-label mb-3">{category}</p>
-        <h1 className="font-hand text-4xl md:text-5xl font-bold mb-2">{current.title}</h1>
+        <h1 className="font-hand text-3xl md:text-4xl font-bold mb-2">{current.title}</h1>
         <p className="text-muted-foreground text-sm font-body">{current.subtitle}</p>
       </div>
 
-      {/* Category tabs — only feeling & theme */}
+      {/* Category tabs */}
       <div className="flex gap-1 mb-8 border-b border-border">
         {(Object.keys(keywordConfig) as Array<keyof typeof keywordConfig>).map((key) => (
           <button
             key={key}
             onClick={() => navigate(`/keywords?category=${key}`, { replace: true })}
-            className={`px-4 py-2.5 text-sm font-medium transition-all capitalize border-b-2 -mb-px font-hand text-lg ${
+            className={`px-4 py-2.5 text-sm font-medium transition-all capitalize border-b-2 -mb-px font-hand text-base ${
               category === key ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'
             }`}
           >
@@ -60,7 +61,7 @@ const Keywords = () => {
             <button
               key={keyword}
               onClick={() => toggleKeyword(keyword)}
-              className={`px-3.5 py-2 rounded-full text-sm font-medium border transition-all font-hand text-base ${
+              className={`px-3.5 py-2 rounded-full text-sm font-medium border transition-all ${
                 isSelected
                   ? 'bg-primary text-primary-foreground border-primary'
                   : 'bg-card text-foreground border-border hover:border-primary/40'
@@ -78,7 +79,7 @@ const Keywords = () => {
         <button
           onClick={() => navigate('/results')}
           disabled={totalSelected === 0}
-          className="w-full flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 h-12 rounded-xl text-sm font-medium disabled:opacity-30 disabled:cursor-not-allowed hover:bg-primary/90 transition-colors shadow-sm font-hand text-lg"
+          className="w-full flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 h-12 rounded-xl text-sm font-medium disabled:opacity-30 disabled:cursor-not-allowed hover:bg-primary/90 transition-colors shadow-sm font-hand text-base"
         >
           <Search size={15} />
           Discover art for me
