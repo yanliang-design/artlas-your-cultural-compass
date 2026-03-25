@@ -1,13 +1,12 @@
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Check, Sparkles } from 'lucide-react';
+import { ArrowLeft, Check, Search } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { feelings, themes, types } from '@/data/mockData';
-import { Button } from '@/components/ui/button';
 
 const keywordConfig = {
-  feeling: { items: feelings, key: 'feelings' as const, title: 'How should it feel?', subtitle: 'Pick as many as resonate with you. There are no wrong answers.' },
-  theme: { items: themes, key: 'themes' as const, title: 'What stories call to you?', subtitle: 'Choose themes that spark your curiosity.' },
-  type: { items: types, key: 'types' as const, title: 'What kind of art?', subtitle: 'Select the mediums that excite you most.' },
+  feeling: { items: feelings, key: 'feelings' as const, title: 'How should it feel?', subtitle: 'Pick moods that resonate.' },
+  theme: { items: themes, key: 'themes' as const, title: 'What stories interest you?', subtitle: 'Choose subjects that spark curiosity.' },
+  type: { items: types, key: 'types' as const, title: 'What kind of art?', subtitle: 'Select mediums that excite you.' },
 };
 
 const Keywords = () => {
@@ -28,24 +27,25 @@ const Keywords = () => {
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] px-4 py-8 max-w-2xl mx-auto">
-      <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors">
-        <ArrowLeft size={16} /> Back
+    <div className="min-h-[calc(100vh-3.5rem)] px-4 py-8 max-w-xl mx-auto">
+      <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors text-sm">
+        <ArrowLeft size={14} /> Back
       </button>
 
-      <div className="text-center mb-10">
-        <h1 className="font-handwritten text-4xl md:text-5xl font-bold mb-3">{current.title}</h1>
-        <p className="text-muted-foreground">{current.subtitle}</p>
+      <div className="mb-8">
+        <p className="editorial-label mb-3">{category}</p>
+        <h1 className="font-display text-3xl md:text-4xl font-semibold mb-2">{current.title}</h1>
+        <p className="text-muted-foreground text-sm">{current.subtitle}</p>
       </div>
 
       {/* Category tabs */}
-      <div className="flex justify-center gap-2 mb-8">
+      <div className="flex gap-1 mb-8 border-b border-border">
         {(Object.keys(keywordConfig) as Array<keyof typeof keywordConfig>).map((key) => (
           <button
             key={key}
             onClick={() => navigate(`/keywords?category=${key}`, { replace: true })}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-all capitalize ${
-              category === key ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:text-foreground'
+            className={`px-4 py-2.5 text-sm font-medium transition-all capitalize border-b-2 -mb-px ${
+              category === key ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'
             }`}
           >
             {key}
@@ -54,43 +54,37 @@ const Keywords = () => {
       </div>
 
       {/* Keyword chips */}
-      <div className="flex flex-wrap gap-3 justify-center mb-12">
-        {current.items.map((keyword, i) => {
+      <div className="flex flex-wrap gap-2 mb-10">
+        {current.items.map((keyword) => {
           const isSelected = selected.includes(keyword);
-          const rotation = ((i * 7) % 5 - 2.5) * 0.8;
           return (
             <button
               key={keyword}
               onClick={() => toggleKeyword(keyword)}
-              className={`px-4 py-2.5 rounded-full text-sm font-medium border-2 transition-all hover-lift ${
+              className={`px-3.5 py-2 rounded-full text-sm font-medium border transition-all ${
                 isSelected
                   ? 'bg-primary text-primary-foreground border-primary'
-                  : 'bg-card text-foreground border-dashed border-border hover:border-primary'
+                  : 'bg-card text-foreground border-border hover:border-primary/40'
               }`}
-              style={{ transform: `rotate(${rotation}deg)` }}
             >
-              {isSelected && <Check size={14} className="inline mr-1 -mt-0.5" />}
+              {isSelected && <Check size={13} className="inline mr-1 -mt-0.5" />}
               {keyword}
             </button>
           );
         })}
       </div>
 
-      {/* Discover CTA - always visible, disabled when nothing selected */}
-      <div className="text-center">
-        {totalSelected > 0 && (
-          <p className="font-handwritten text-lg text-muted-foreground mb-4 animate-fade-in">
-            {totalSelected} {totalSelected === 1 ? 'keyword' : 'keywords'} selected ✦
-          </p>
-        )}
-        <Button
+      {/* Search CTA */}
+      <div className="sticky bottom-6">
+        <button
           onClick={() => navigate('/results')}
           disabled={totalSelected === 0}
-          className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 h-12 text-base rounded-xl font-medium"
+          className="w-full flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 h-11 rounded-lg text-sm font-medium disabled:opacity-30 disabled:cursor-not-allowed hover:bg-primary/90 transition-colors shadow-sm"
         >
-          <Sparkles size={16} className="mr-2" />
+          <Search size={15} />
           Discover art for me
-        </Button>
+          {totalSelected > 0 && <span className="opacity-70">· {totalSelected} selected</span>}
+        </button>
       </div>
     </div>
   );

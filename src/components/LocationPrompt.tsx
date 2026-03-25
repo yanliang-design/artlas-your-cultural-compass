@@ -41,28 +41,25 @@ const LocationPrompt = ({ open, onOpenChange }: LocationPromptProps) => {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md bg-card border-border">
+      <DialogContent className="sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle className="font-handwritten text-3xl text-center">
-            Where are you wandering? 📍
-          </DialogTitle>
+          <DialogTitle className="font-display text-xl">Where are you?</DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-4 py-4">
-          <p className="text-center text-muted-foreground text-sm">
-            Sharing your location helps us find incredible art nearby.
-            We'll match you with museums and galleries you can actually visit today.
+        <div className="space-y-4 py-2">
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            Your location helps us recommend nearby museums and galleries you can visit today.
           </p>
 
           {!showManual ? (
             <div className="space-y-3">
               <Button
                 onClick={requestLocation}
-                className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+                className="w-full"
                 disabled={loading}
               >
-                <MapPin size={16} className="mr-2" />
-                {loading ? 'Finding you...' : 'Share my location'}
+                <MapPin size={15} className="mr-2" />
+                {loading ? 'Finding you…' : 'Share my location'}
               </Button>
               <button
                 onClick={() => setShowManual(true)}
@@ -74,18 +71,17 @@ const LocationPrompt = ({ open, onOpenChange }: LocationPromptProps) => {
           ) : (
             <div className="space-y-3">
               <Input
-                placeholder="e.g. New York, Paris, London..."
+                placeholder="e.g. New York, Paris, London…"
                 value={manualCity}
                 onChange={(e) => setManualCity(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleManualSubmit()}
-                className="bg-background border-input"
               />
               <Button
                 onClick={handleManualSubmit}
-                className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+                className="w-full"
                 disabled={!manualCity.trim()}
               >
-                Let's explore {manualCity || 'there'} ✦
+                Continue
               </Button>
             </div>
           )}

@@ -1,228 +1,204 @@
 import jsPDF from 'jspdf';
 import type { SavedRoute } from '@/data/mockData';
 
-const PRIMARY_COLOR: [number, number, number] = [180, 90, 70];
-const MUTED_COLOR: [number, number, number] = [140, 130, 120];
-const DARK_COLOR: [number, number, number] = [50, 40, 30];
-const BG_COLOR: [number, number, number] = [252, 248, 240];
-const CARD_BG: [number, number, number] = [248, 244, 235];
+const C = {
+  fg: [35, 30, 25] as [number, number, number],
+  muted: [130, 125, 118] as [number, number, number],
+  primary: [165, 95, 65] as [number, number, number],
+  bg: [250, 248, 244] as [number, number, number],
+  card: [245, 242, 237] as [number, number, number],
+  border: [220, 215, 208] as [number, number, number],
+  white: [255, 255, 255] as [number, number, number],
+};
 
 export function generateRoutePDF(route: SavedRoute, durationKey: string) {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-  const pageW = 210;
-  const pageH = 297;
-  const margin = 18;
-  const contentW = pageW - margin * 2;
-  let y = margin;
+  const W = 210, H = 297, M = 20;
+  const cw = W - M * 2;
+  let y = M;
 
-  const addNewPage = () => {
-    doc.addPage();
-    y = margin;
-    // Background
-    doc.setFillColor(...BG_COLOR);
-    doc.rect(0, 0, pageW, pageH, 'F');
+  const page = () => {
+    doc.setFillColor(...C.bg);
+    doc.rect(0, 0, W, H, 'F');
   };
 
-  // === PAGE 1: Cover ===
-  doc.setFillColor(...BG_COLOR);
-  doc.rect(0, 0, pageW, pageH, 'F');
+  const newPage = () => { doc.addPage(); y = M; page(); };
 
-  // Decorative border
-  doc.setDrawColor(...PRIMARY_COLOR);
-  doc.setLineWidth(0.5);
-  doc.roundedRect(10, 10, pageW - 20, pageH - 20, 3, 3, 'S');
+  const hr = (yy: number) => {
+    doc.setDrawColor(...C.border);
+    doc.setLineWidth(0.3);
+    doc.line(M, yy, W - M, yy);
+  };
 
-  // Stamp
-  doc.setDrawColor(150, 60, 60);
-  doc.setLineWidth(0.8);
-  const stampX = pageW / 2 - 15;
-  doc.roundedRect(stampX, 35, 30, 12, 1, 1, 'S');
-  doc.setFontSize(8);
-  doc.setTextColor(150, 60, 60);
-  doc.text('YOUR ROUTE', pageW / 2, 42.5, { align: 'center' });
+  // === COVER ===
+  page();
+
+  // Top label
+  doc.setFontSize(7);
+  doc.setTextColor(...C.muted);
+  doc.setFont('helvetica', 'normal');
+  doc.text('ARTLAS · CULTURAL ROUTE PLANNER', W / 2, 35, { align: 'center' });
 
   // Title
-  doc.setFontSize(32);
-  doc.setTextColor(...DARK_COLOR);
+  doc.setFontSize(28);
+  doc.setTextColor(...C.fg);
   doc.setFont('helvetica', 'bold');
-  doc.text('Artlas', pageW / 2, 72, { align: 'center' });
+  doc.text(route.name, W / 2, 58, { align: 'center' });
 
+  // Subtitle
   doc.setFontSize(10);
-  doc.setTextColor(...MUTED_COLOR);
+  doc.setTextColor(...C.muted);
   doc.setFont('helvetica', 'normal');
-  doc.text('Your Cultural Itinerary', pageW / 2, 80, { align: 'center' });
-
-  // Route name
-  doc.setFontSize(18);
-  doc.setTextColor(...DARK_COLOR);
-  doc.setFont('helvetica', 'bold');
-  doc.text(route.name, pageW / 2, 105, { align: 'center' });
-
-  // Details
-  doc.setFontSize(11);
-  doc.setTextColor(...MUTED_COLOR);
-  doc.setFont('helvetica', 'normal');
-  doc.text(`${route.city}  ·  ${route.duration}  ·  ${route.stops.length} stops`, pageW / 2, 115, { align: 'center' });
+  doc.text(`${route.city}  ·  ${route.duration}  ·  ${route.stops.length} stops`, W / 2, 68, { align: 'center' });
 
   const dateStr = new Date(route.createdAt).toLocaleDateString('en-US', {
     weekday: 'long', month: 'long', day: 'numeric', year: 'numeric',
   });
-  doc.text(dateStr, pageW / 2, 123, { align: 'center' });
+  doc.text(dateStr, W / 2, 76, { align: 'center' });
 
-  // Decorative divider
-  doc.setDrawColor(...PRIMARY_COLOR);
-  doc.setLineWidth(0.3);
-  doc.line(pageW / 2 - 25, 132, pageW / 2 + 25, 132);
-  doc.setFontSize(10);
-  doc.setTextColor(...PRIMARY_COLOR);
-  doc.text('✦', pageW / 2, 136, { align: 'center' });
+  hr(86);
 
   // Overview section
-  y = 150;
-  doc.setFontSize(14);
-  doc.setTextColor(...DARK_COLOR);
-  doc.setFont('helvetica', 'bold');
-  doc.text('Route Overview', margin, y);
-  y += 10;
+  y = 96;
+  doc.setFontSize(7);
+  doc.setTextColor(...C.muted);
+  doc.text('ROUTE OVERVIEW', M, y);
+  y += 8;
 
   route.stops.forEach((stop, i) => {
-    doc.setFillColor(...CARD_BG);
-    doc.roundedRect(margin, y - 3, contentW, 18, 2, 2, 'F');
+    // Stop row
+    doc.setFillColor(...C.card);
+    doc.roundedRect(M, y, cw, 16, 1.5, 1.5, 'F');
 
-    // Stop number circle
-    doc.setFillColor(...PRIMARY_COLOR);
-    doc.circle(margin + 6, y + 5, 4, 'F');
-    doc.setFontSize(10);
-    doc.setTextColor(255, 255, 255);
+    // Number
+    doc.setFillColor(...C.primary);
+    doc.circle(M + 8, y + 8, 3.5, 'F');
+    doc.setFontSize(9);
+    doc.setTextColor(...C.white);
     doc.setFont('helvetica', 'bold');
-    doc.text(String(i + 1), margin + 6, y + 6.5, { align: 'center' });
+    doc.text(String(i + 1), M + 8, y + 9.5, { align: 'center' });
 
-    doc.setTextColor(...DARK_COLOR);
-    doc.setFontSize(11);
-    doc.text(stop.museum, margin + 15, y + 4);
+    // Museum name
+    doc.setTextColor(...C.fg);
+    doc.setFontSize(10);
+    doc.text(stop.museum, M + 16, y + 7);
 
-    doc.setTextColor(...MUTED_COLOR);
-    doc.setFontSize(8);
-    doc.text(`${stop.artworks.length} artworks · ${stop.dwellTime}`, margin + 15, y + 10);
-    doc.text(stop.address, margin + 15, y + 14);
+    // Details
+    doc.setFontSize(7);
+    doc.setTextColor(...C.muted);
+    doc.setFont('helvetica', 'normal');
+    doc.text(`${stop.artworks.length} artworks · ${stop.dwellTime} · ${stop.address}`, M + 16, y + 12.5);
 
-    y += 22;
+    y += 20;
   });
 
-  // === PAGE 2+: Detailed stops ===
-  let startMinutes = 10 * 60;
+  // Footer on cover
+  hr(H - 25);
+  doc.setFontSize(7);
+  doc.setTextColor(...C.muted);
+  doc.text('Generated by Artlas · artlas.app', W / 2, H - 18, { align: 'center' });
 
-  route.stops.forEach((stop, stopIndex) => {
-    addNewPage();
+  // === DETAIL PAGES ===
+  let timeMin = 10 * 60;
 
-    // Stop header
-    doc.setFillColor(...PRIMARY_COLOR);
-    doc.roundedRect(margin, y, contentW, 22, 2, 2, 'F');
+  route.stops.forEach((stop, si) => {
+    newPage();
 
-    doc.setFontSize(12);
-    doc.setTextColor(255, 255, 255);
-    doc.setFont('helvetica', 'bold');
-    doc.text(`Stop ${stopIndex + 1}`, margin + 6, y + 8);
-
-    doc.setFontSize(14);
-    doc.text(stop.museum, margin + 6, y + 16);
-
-    doc.setFontSize(8);
+    // Section label
+    doc.setFontSize(7);
+    doc.setTextColor(...C.muted);
     doc.setFont('helvetica', 'normal');
-    doc.text(stop.dwellTime, margin + contentW - 5, y + 8, { align: 'right' });
-    doc.text(stop.address, margin + contentW - 5, y + 16, { align: 'right' });
+    doc.text(`STOP ${si + 1} OF ${route.stops.length}`, M, y);
+    y += 6;
 
-    y += 28;
+    // Museum title
+    doc.setFontSize(18);
+    doc.setTextColor(...C.fg);
+    doc.setFont('helvetica', 'bold');
+    doc.text(stop.museum, M, y + 4);
+    y += 10;
+
+    // Address and time
+    doc.setFontSize(8);
+    doc.setTextColor(...C.muted);
+    doc.setFont('helvetica', 'normal');
+    doc.text(`${stop.address}  ·  ${stop.dwellTime} suggested`, M, y);
+    y += 6;
+
+    hr(y);
+    y += 8;
 
     // Artworks
-    stop.artworks.forEach((artwork, ai) => {
-      if (y > pageH - 60) addNewPage();
+    stop.artworks.forEach((art, ai) => {
+      if (y > H - 55) newPage();
 
-      const cardH = 44;
-      doc.setFillColor(...CARD_BG);
-      doc.roundedRect(margin, y, contentW, cardH, 2, 2, 'F');
+      const artTime = timeMin + ai * parseInt(art.viewingTime || '10');
+      const ts = `${Math.floor(artTime / 60)}:${String(artTime % 60).padStart(2, '0')}`;
 
-      // Dashed border
-      doc.setDrawColor(210, 200, 190);
-      doc.setLineWidth(0.3);
-      doc.setLineDashPattern([2, 2], 0);
-      doc.roundedRect(margin, y, contentW, cardH, 2, 2, 'S');
-      doc.setLineDashPattern([], 0);
+      // Card background
+      doc.setFillColor(...C.card);
+      const cardH = 38;
+      doc.roundedRect(M, y, cw, cardH, 1.5, 1.5, 'F');
 
-      // Time
-      const timeMin = startMinutes + ai * parseInt(artwork.viewingTime || '10');
-      const timeStr = `${Math.floor(timeMin / 60)}:${String(timeMin % 60).padStart(2, '0')}`;
-
-      doc.setFontSize(8);
-      doc.setTextColor(...MUTED_COLOR);
+      // Time + viewing duration
+      doc.setFontSize(7);
+      doc.setTextColor(...C.muted);
       doc.setFont('helvetica', 'normal');
-      doc.text(timeStr, margin + 4, y + 6);
-      doc.text(artwork.viewingTime || '10 min', margin + contentW - 4, y + 6, { align: 'right' });
+      doc.text(ts, M + 5, y + 6);
+      doc.text(art.viewingTime || '10 min', M + cw - 5, y + 6, { align: 'right' });
 
       // Title
-      doc.setFontSize(13);
-      doc.setTextColor(...DARK_COLOR);
+      doc.setFontSize(12);
+      doc.setTextColor(...C.fg);
       doc.setFont('helvetica', 'bold');
-      doc.text(artwork.title, margin + 4, y + 14, { maxWidth: contentW - 10 });
+      const titleLines = doc.splitTextToSize(art.title, cw - 12);
+      doc.text(titleLines[0], M + 5, y + 14);
 
-      // Artist + year
-      doc.setFontSize(9);
-      doc.setTextColor(...MUTED_COLOR);
+      // Artist
+      doc.setFontSize(8);
+      doc.setTextColor(...C.muted);
       doc.setFont('helvetica', 'normal');
-      doc.text(`${artwork.artist}, ${artwork.year}`, margin + 4, y + 20);
+      doc.text(`${art.artist}, ${art.year}`, M + 5, y + 20);
 
-      // Floor location
-      if (artwork.museumFloor) {
-        doc.setFontSize(8);
-        doc.text(`📍 ${artwork.museumFloor}`, margin + 4, y + 26);
+      // Floor
+      if (art.museumFloor) {
+        doc.setFontSize(7);
+        doc.text(art.museumFloor, M + 5, y + 25);
       }
 
-      // Description
-      doc.setFontSize(8);
-      doc.setTextColor(...MUTED_COLOR);
-      const descLines = doc.splitTextToSize(artwork.whyAppeared, contentW - 10);
-      doc.text(descLines.slice(0, 2), margin + 4, y + 33);
+      // Why note
+      doc.setFontSize(7);
+      doc.setFont('helvetica', 'italic');
+      const noteLines = doc.splitTextToSize(art.whyAppeared, cw - 12);
+      doc.text(noteLines.slice(0, 2), M + 5, y + 31);
 
       y += cardH + 4;
 
       if (ai === stop.artworks.length - 1) {
-        startMinutes = timeMin + parseInt(artwork.viewingTime || '10') + 8;
+        timeMin = artTime + parseInt(art.viewingTime || '10') + 8;
       }
     });
 
-    // Transport to next stop
-    if (stopIndex < route.stops.length - 1 && route.transport[stopIndex]) {
-      if (y > pageH - 30) addNewPage();
-
-      y += 4;
-      doc.setDrawColor(...PRIMARY_COLOR);
-      doc.setLineWidth(0.3);
-      doc.setLineDashPattern([2, 2], 0);
-      doc.line(margin + 10, y, margin + 10, y + 12);
-      doc.setLineDashPattern([], 0);
-
-      doc.setFontSize(9);
-      doc.setTextColor(...MUTED_COLOR);
-      const t = route.transport[stopIndex];
-      doc.text(`🚶 ${t.method} · ${t.duration} — ${t.description}`, margin + 16, y + 8);
-      y += 18;
+    // Transport to next
+    if (si < route.stops.length - 1 && route.transport[si]) {
+      if (y > H - 20) newPage();
+      y += 3;
+      doc.setFontSize(8);
+      doc.setTextColor(...C.muted);
+      doc.setFont('helvetica', 'normal');
+      const t = route.transport[si];
+      doc.text(`→  ${t.method} · ${t.duration} — ${t.description}`, M + 5, y);
+      y += 10;
     }
   });
 
-  // Footer on last page
-  y = Math.max(y + 10, pageH - 40);
-  if (y > pageH - 20) addNewPage();
-  doc.setDrawColor(...PRIMARY_COLOR);
-  doc.setLineWidth(0.3);
-  doc.line(margin, pageH - 25, pageW - margin, pageH - 25);
-  doc.setFontSize(9);
-  doc.setTextColor(...PRIMARY_COLOR);
-  doc.setFont('helvetica', 'bold');
-  doc.text('Artlas ✦', pageW / 2, pageH - 18, { align: 'center' });
-  doc.setFont('helvetica', 'normal');
+  // Final footer
+  if (y > H - 20) newPage();
+  hr(H - 25);
   doc.setFontSize(7);
-  doc.setTextColor(...MUTED_COLOR);
-  doc.text('Your personal cultural itinerary — crafted with care', pageW / 2, pageH - 13, { align: 'center' });
+  doc.setTextColor(...C.muted);
+  doc.setFont('helvetica', 'normal');
+  doc.text('Generated by Artlas · Your personal cultural itinerary', W / 2, H - 18, { align: 'center' });
 
   doc.save(`artlas-route-${durationKey}.pdf`);
 }
