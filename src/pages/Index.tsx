@@ -18,6 +18,11 @@ const Index = () => {
   const [searchText, setSearchText] = useState(preferences.text);
 
   useEffect(() => {
+    // Sync searchText with preferences when returning to page
+    setSearchText(preferences.text);
+  }, [preferences.text]);
+
+  useEffect(() => {
     if (!location) {
       const timer = setTimeout(() => setShowLocation(true), 800);
       return () => clearTimeout(timer);
@@ -31,7 +36,12 @@ const Index = () => {
   };
 
   const hasKeywords = preferences.feelings.length > 0 || preferences.themes.length > 0 || preferences.types.length > 0;
-  const keywordCount = preferences.feelings.length + preferences.themes.length + preferences.types.length;
+
+  const selectedKeywordsByCategory = [
+    { label: 'Feeling', items: preferences.feelings, key: 'feeling' },
+    { label: 'Theme', items: preferences.themes, key: 'theme' },
+    { label: 'Type', items: preferences.types, key: 'type' },
+  ].filter(c => c.items.length > 0);
 
   return (
     <div className="min-h-[calc(100vh-3.5rem)] flex flex-col">
@@ -39,15 +49,15 @@ const Index = () => {
         <p className="editorial-label mb-6">Cultural Route Planner</p>
 
         <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold text-foreground mb-4 leading-[1.1] tracking-tight">
-          What kind of art<br />are you looking for?
+          What kind of art<br />speaks to you?
         </h1>
 
         <p className="text-muted-foreground max-w-md mb-10 text-base leading-relaxed">
-          Describe a mood, a subject, or an idea — we'll build a route worth&nbsp;following.
+          Type a mood or idea, or pick from the directions below.
         </p>
 
         {/* Search */}
-        <div className="w-full max-w-lg relative mb-4">
+        <div className="w-full max-w-lg relative mb-6">
           <div className="relative">
             <Input
               value={searchText}
@@ -66,17 +76,21 @@ const Index = () => {
           </div>
         </div>
 
-        {/* Selected keywords */}
+        {/* Previously selected keywords — grouped by category */}
         {hasKeywords && (
-          <div className="flex flex-wrap gap-1.5 mb-4 justify-center animate-fade-in">
-            {[...preferences.feelings, ...preferences.themes, ...preferences.types].map(kw => (
-              <span key={kw} className="text-xs bg-primary text-primary-foreground px-2.5 py-1 rounded-full font-medium">
-                {kw}
-              </span>
-            ))}
-            <span className="text-xs text-muted-foreground self-center ml-1">
-              {keywordCount} selected
-            </span>
+          <div className="w-full max-w-lg mb-6 animate-fade-in">
+            <div className="space-y-2">
+              {selectedKeywordsByCategory.map(cat => (
+                <div key={cat.key} className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[10px] uppercase tracking-widest text-muted-foreground mr-1 font-medium">{cat.label}</span>
+                  {cat.items.map(kw => (
+                    <span key={kw} className="text-xs bg-primary/10 text-primary px-2.5 py-1 rounded-full font-medium border border-primary/15">
+                      {kw}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
