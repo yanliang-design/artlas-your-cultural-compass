@@ -13,6 +13,7 @@ export default {
     extend: {
       fontFamily: {
         display: ["'Playfair Display'", "serif"],
+        hand: ["'Caveat'", "cursive"],
         body: ["'Inter'", "sans-serif"],
       },
       colors: {
