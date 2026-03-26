@@ -13,9 +13,10 @@ interface ArtworkCardProps {
   isExpanded?: boolean;
   scattered?: boolean;
   size?: 'sm' | 'md' | 'lg';
+  rotation?: number;
 }
 
-const ArtworkCard = ({ artwork, isSelected, onToggle, onContinue, index = 0, isExpanded, scattered, size = 'md' }: ArtworkCardProps) => {
+const ArtworkCard = ({ artwork, isSelected, onToggle, onContinue, index = 0, isExpanded, scattered, size = 'md', rotation = 0 }: ArtworkCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const [isTapped, setIsTapped] = useState(false);
   const isMobile = useIsMobile();
@@ -35,7 +36,7 @@ const ArtworkCard = ({ artwork, isSelected, onToggle, onContinue, index = 0, isE
     return () => document.removeEventListener('touchstart', handler);
   }, [isMobile, isTapped]);
 
-  const aspectClass = size === 'lg' ? 'aspect-[3/4]' : size === 'sm' ? 'aspect-[4/5]' : 'aspect-[3/4]';
+  const aspectClass = size === 'lg' ? 'aspect-[3/4]' : size === 'sm' ? 'aspect-[5/6]' : 'aspect-[4/5]';
 
   return (
     <div
@@ -51,8 +52,9 @@ const ArtworkCard = ({ artwork, isSelected, onToggle, onContinue, index = 0, isE
       }}
     >
       <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: 14, rotate: rotation }}
+        animate={{ opacity: 1, y: 0, rotate: rotation }}
+        whileHover={{ rotate: 0, scale: 1.02 }}
         transition={{ duration: 0.5, delay: index * 0.04, ease: [0.23, 1, 0.32, 1] }}
         className={`relative bg-card rounded-md overflow-hidden border transition-all duration-300 ${
           isSelected
