@@ -36,6 +36,7 @@ const Keywords = () => {
         <p className="editorial-label mb-3">{category}</p>
         <h1 className="font-display text-2xl md:text-3xl font-semibold mb-2 tracking-tight">{current.title}</h1>
         <p className="text-muted-foreground text-sm">{current.subtitle}</p>
+        <div className="w-12 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent mt-3" />
       </div>
 
       {/* Category tabs */}

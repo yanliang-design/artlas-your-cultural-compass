@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { Clock, MapPin, Trash2, ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { useApp } from '@/context/AppContext';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
@@ -14,13 +15,15 @@ const Favorites = () => {
     toast({ title: 'Route removed', description: 'You can always create a new one.' });
   };
 
+  const cardRotations = [0.8, -1.2, 0.5, -0.8, 1.5];
+
   if (savedRoutes.length === 0) {
     return (
       <div className="min-h-[calc(100vh-3.5rem)] flex flex-col items-center justify-center px-4 text-center">
-        <p className="editorial-label mb-4">Saved routes</p>
+        <span className="font-hand text-lg text-primary/40 mb-3">~ your collection ~</span>
         <h1 className="font-display text-3xl font-semibold mb-3">Nothing saved yet</h1>
         <p className="text-muted-foreground mb-6 text-sm max-w-sm">
-          When you save a route, it'll appear here for future reference.
+          Save a route and it'll appear here.
         </p>
         <Button onClick={() => navigate('/')}>Start exploring</Button>
       </div>
@@ -29,15 +32,22 @@ const Favorites = () => {
 
   return (
     <div className="min-h-[calc(100vh-3.5rem)] px-4 py-8 max-w-3xl mx-auto">
-      <div className="mb-8">
-        <p className="editorial-label mb-3">Your collection</p>
-        <h1 className="font-display text-3xl md:text-4xl font-semibold">Saved Routes</h1>
+      <div className="mb-10 text-center">
+        <span className="font-hand text-lg text-primary/40">~ your collection ~</span>
+        <h1 className="font-display text-3xl md:text-4xl font-semibold mt-1">Saved Routes</h1>
+        <div className="flex justify-center mt-3">
+          <div className="w-16 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+        </div>
       </div>
 
-      <div className="space-y-4">
-        {savedRoutes.map((route) => (
-          <div
+      <div className="space-y-5">
+        {savedRoutes.map((route, idx) => (
+          <motion.div
             key={route.id}
+            initial={{ opacity: 0, y: 12, rotate: cardRotations[idx % cardRotations.length] }}
+            animate={{ opacity: 1, y: 0, rotate: cardRotations[idx % cardRotations.length] }}
+            whileHover={{ rotate: 0, scale: 1.01 }}
+            transition={{ duration: 0.4, delay: idx * 0.08 }}
             className="card-elevated p-5 hover-lift"
           >
             <div className="flex items-start justify-between mb-3">
@@ -89,8 +99,13 @@ const Favorites = () => {
                 View route <ArrowRight size={12} />
               </button>
             </div>
-          </div>
+          </motion.div>
         ))}
+      </div>
+
+      {/* Decorative footer */}
+      <div className="flex justify-center mt-12">
+        <span className="font-hand text-base text-muted-foreground/40">✦ · ✦</span>
       </div>
     </div>
   );

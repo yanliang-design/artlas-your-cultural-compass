@@ -61,7 +61,6 @@ const Index = () => {
           <span className="font-display text-2xl sm:text-3xl tracking-[0.15em] text-foreground/80 font-medium">
             Artlas
           </span>
-          <span className="font-hand text-sm text-primary/50 -mt-0.5 italic">reimagined</span>
         </motion.div>
 
         {/* Decorative divider */}
@@ -84,7 +83,6 @@ const Index = () => {
             Journeys
             <span className="absolute -bottom-1 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
           </span>
-          , Reimagined
         </motion.h1>
 
         {/* Subtitle */}
@@ -94,7 +92,7 @@ const Index = () => {
           transition={{ duration: 0.6, delay: 0.35 }}
           className="text-muted-foreground max-w-md mb-3 text-[15px] leading-relaxed"
         >
-          AI-Powered Itineraries for the Curious Explorer
+          AI-curated itineraries shaped by your taste, time & location
         </motion.p>
 
         {/* Handwritten accent */}
@@ -104,7 +102,7 @@ const Index = () => {
           transition={{ duration: 0.5, delay: 0.45 }}
           className="font-hand text-lg text-primary/40 mb-10"
         >
-          ~ where art meets your curiosity ~
+          ~ begin here ~
         </motion.p>
 
         {/* Search */}
@@ -171,9 +169,6 @@ const Index = () => {
           className="mt-14 flex flex-col items-center gap-2"
         >
           <span className="text-primary/20 text-xs tracking-[0.4em]">· · ·</span>
-          <p className="text-xs text-muted-foreground/50 font-hand text-base">
-            ✦ AI-curated routes based on your taste, time & location
-          </p>
         </motion.div>
       </section>
 
