@@ -47,7 +47,7 @@ const Navbar = () => {
       <nav className="sticky top-0 z-50 backdrop-blur-md bg-background/92 border-b border-border/70">
         <div className="container mx-auto px-4 h-14 flex items-center justify-between">
           <Link to="/" className="font-display text-xl font-bold text-foreground tracking-tight hover:text-primary transition-colors">
-            Artlas
+            <span className="tracking-[0.08em]">Artlas</span>
           </Link>
 
           <div className="flex items-center gap-5">

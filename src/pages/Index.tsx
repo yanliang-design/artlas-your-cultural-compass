@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { useApp } from '@/context/AppContext';
 import LocationPrompt from '@/components/LocationPrompt';
 import { Input } from '@/components/ui/input';
+import heroBg from '@/assets/hero-bg.png';
 
 const categoryCards = [
   { key: 'feeling', title: 'By Feeling', description: 'Peaceful, bold, dreamy…', emoji: '✧' },
@@ -37,50 +38,80 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-[calc(100vh-3.5rem)] flex flex-col">
-      <section className="flex-1 flex flex-col items-center justify-center px-4 py-20 sm:py-28 text-center max-w-2xl mx-auto">
-        {/* Decorative accent */}
+    <div className="min-h-[calc(100vh-3.5rem)] flex flex-col relative">
+      {/* Hero background illustration */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <div
+          className="absolute inset-0 bg-center bg-cover bg-no-repeat opacity-40"
+          style={{ backgroundImage: `url(${heroBg})` }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/60 to-background" />
+      </div>
+
+      <section className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-20 sm:py-28 text-center max-w-2xl mx-auto">
+        {/* Brand logo area with decorative flourish */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="mb-6"
+          transition={{ duration: 0.9, ease: 'easeOut' }}
+          className="mb-4 flex flex-col items-center"
         >
-          <span className="font-hand text-2xl text-primary/60 animate-gentle-pulse">~ discover ~</span>
+          {/* Decorative compass motif */}
+          <span className="text-primary/30 text-2xl tracking-[0.5em] mb-2">✦ · ✦</span>
+          <span className="font-display text-2xl sm:text-3xl tracking-[0.15em] text-foreground/80 font-medium">
+            Artlas
+          </span>
+          <span className="font-hand text-sm text-primary/50 -mt-0.5 italic">reimagined</span>
         </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="editorial-label mb-5"
-        >
-          Cultural Route Planner
-        </motion.p>
+        {/* Decorative divider */}
+        <motion.div
+          initial={{ opacity: 0, scaleX: 0 }}
+          animate={{ opacity: 1, scaleX: 1 }}
+          transition={{ duration: 0.7, delay: 0.15 }}
+          className="w-24 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent mb-8"
+        />
 
+        {/* Main headline */}
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="font-display text-4xl sm:text-5xl md:text-[3.5rem] font-semibold text-foreground mb-5 leading-[1.08] tracking-tight"
+          className="font-display text-[2.5rem] sm:text-5xl md:text-[3.75rem] font-semibold text-foreground mb-4 leading-[1.05] tracking-tight"
         >
-          What art speaks<br />to you today?
+          Discover Cultural<br />
+          <span className="relative inline-block">
+            Journeys
+            <span className="absolute -bottom-1 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+          </span>
+          , Reimagined
         </motion.h1>
 
+        {/* Subtitle */}
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.35 }}
-          className="text-muted-foreground max-w-md mb-10 text-[15px] leading-relaxed"
+          className="text-muted-foreground max-w-md mb-3 text-[15px] leading-relaxed"
         >
-          Describe a mood, pick a direction — we'll curate the art and build your personal route.
+          AI-Powered Itineraries for the Curious Explorer
+        </motion.p>
+
+        {/* Handwritten accent */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.45 }}
+          className="font-hand text-lg text-primary/40 mb-10"
+        >
+          ~ where art meets your curiosity ~
         </motion.p>
 
         {/* Search */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.45 }}
+          transition={{ duration: 0.6, delay: 0.5 }}
           className="w-full max-w-lg relative mb-10"
         >
           <div className="relative">
@@ -89,7 +120,7 @@ const Index = () => {
               onChange={(e) => setSearchText(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
               placeholder="Something quiet but powerful…"
-              className="pr-12 h-12 text-[15px] bg-card border-border rounded-lg shadow-sm"
+              className="pr-12 h-12 text-[15px] bg-card/90 backdrop-blur-sm border-border rounded-lg shadow-sm"
             />
             <button
               onClick={handleSearch}
@@ -101,14 +132,17 @@ const Index = () => {
           </div>
         </motion.div>
 
-        <motion.p
+        {/* Direction prompt with decorative arrows */}
+        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.6 }}
-          className="font-hand text-xl text-muted-foreground mb-8"
+          className="flex items-center gap-3 mb-8"
         >
-          or pick a direction ↓
-        </motion.p>
+          <span className="w-8 h-px bg-border" />
+          <span className="font-hand text-lg text-muted-foreground">or pick a direction</span>
+          <span className="w-8 h-px bg-border" />
+        </motion.div>
 
         {/* Category cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-xl">
@@ -119,7 +153,7 @@ const Index = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.65 + i * 0.08 }}
               onClick={() => navigate(`/keywords?category=${card.key}`)}
-              className="group relative p-5 rounded-lg border border-border bg-card text-left hover-lift transition-all hover:border-primary/30"
+              className="group relative p-5 rounded-lg border border-border bg-card/80 backdrop-blur-sm text-left hover-lift transition-all hover:border-primary/30"
             >
               <span className="text-lg block mb-3 font-hand text-primary/70">{card.emoji}</span>
               <h3 className="font-display text-lg font-semibold mb-1">{card.title}</h3>
@@ -129,15 +163,18 @@ const Index = () => {
           ))}
         </div>
 
-        {/* Subtle footer note */}
-        <motion.p
+        {/* Footer note with decorative flourish */}
+        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 1.2 }}
-          className="mt-12 text-xs text-muted-foreground/60 font-hand text-base"
+          className="mt-14 flex flex-col items-center gap-2"
         >
-          ✦ AI-curated routes based on your taste, time & location
-        </motion.p>
+          <span className="text-primary/20 text-xs tracking-[0.4em]">· · ·</span>
+          <p className="text-xs text-muted-foreground/50 font-hand text-base">
+            ✦ AI-curated routes based on your taste, time & location
+          </p>
+        </motion.div>
       </section>
 
       <LocationPrompt open={showLocation} onOpenChange={setShowLocation} />
