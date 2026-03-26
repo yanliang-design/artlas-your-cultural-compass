@@ -9,21 +9,20 @@ import type { Artwork } from '@/data/mockData';
 
 type Mode = 'precise' | 'balanced' | 'stretch';
 
-// Exhibition wall layout positions — each artwork gets a deliberate grid placement
-// Using a 12-col grid with explicit row/col assignments for an editorial scattered feel
+// Exhibition wall layout positions with rotation for a curated, free feel
 const layoutPositions = [
-  { col: '1 / 4', size: 'md' as const },
-  { col: '5 / 7', size: 'sm' as const },
-  { col: '8 / 13', size: 'lg' as const },
-  { col: '2 / 5', size: 'md' as const },
-  { col: '6 / 8', size: 'sm' as const },
-  { col: '9 / 12', size: 'md' as const },
-  { col: '1 / 6', size: 'lg' as const },
-  { col: '7 / 9', size: 'sm' as const },
-  { col: '10 / 13', size: 'md' as const },
-  { col: '1 / 3', size: 'sm' as const },
-  { col: '4 / 8', size: 'lg' as const },
-  { col: '9 / 12', size: 'md' as const },
+  { col: '1 / 4', size: 'md' as const, rotate: -1.5 },
+  { col: '5 / 7', size: 'sm' as const, rotate: 2 },
+  { col: '8 / 13', size: 'lg' as const, rotate: -0.8 },
+  { col: '2 / 5', size: 'md' as const, rotate: 1.2 },
+  { col: '6 / 8', size: 'sm' as const, rotate: -2.5 },
+  { col: '9 / 12', size: 'md' as const, rotate: 0.7 },
+  { col: '1 / 6', size: 'lg' as const, rotate: 1 },
+  { col: '7 / 9', size: 'sm' as const, rotate: -1.8 },
+  { col: '10 / 13', size: 'md' as const, rotate: 2.2 },
+  { col: '1 / 3', size: 'sm' as const, rotate: -0.5 },
+  { col: '4 / 8', size: 'lg' as const, rotate: 1.5 },
+  { col: '9 / 12', size: 'md' as const, rotate: -1.2 },
 ];
 
 const Results = () => {
@@ -109,6 +108,7 @@ const Results = () => {
                 index={i}
                 scattered
                 size={pos.size}
+                rotation={pos.rotate}
               />
             </div>
           );
@@ -143,22 +143,26 @@ const Results = () => {
               More works at <span className="font-medium text-foreground">{expandedArtwork.museum}</span> that match your taste.
             </p>
 
-            {/* Mini cluster — asymmetric sizes */}
+            {/* Mini cluster — scattered like the main wall */}
             <div className="nearby-cluster">
-              {nearbyArtworks.map((artwork, i) => (
-                <div
-                  key={artwork.id}
-                  className={`nearby-item ${i === 0 ? 'nearby-feature' : 'nearby-small'}`}
-                >
-                  <ArtworkCard
-                    artwork={artwork}
-                    isSelected={!!selectedArtworks.find(a => a.id === artwork.id)}
-                    onToggle={() => toggleArtwork(artwork)}
-                    index={i}
-                    size={i === 0 ? 'md' : 'sm'}
-                  />
-                </div>
-              ))}
+              {nearbyArtworks.map((artwork, i) => {
+                const nearbyRotations = [1.5, -2, 1, -1.5];
+                return (
+                  <div
+                    key={artwork.id}
+                    className={`nearby-item ${i === 0 ? 'nearby-feature' : 'nearby-small'}`}
+                  >
+                    <ArtworkCard
+                      artwork={artwork}
+                      isSelected={!!selectedArtworks.find(a => a.id === artwork.id)}
+                      onToggle={() => toggleArtwork(artwork)}
+                      index={i}
+                      size={i === 0 ? 'md' : 'sm'}
+                      rotation={nearbyRotations[i] || 0}
+                    />
+                  </div>
+                );
+              })}
             </div>
           </div>
         </motion.div>

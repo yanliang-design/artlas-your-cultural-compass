@@ -228,22 +228,24 @@ const RoutePage = () => {
                   </div>
                 </div>
 
-                {/* Artwork cards */}
-                <div className="ml-[52px] space-y-2.5 mb-4">
+                {/* Artwork cards — relaxed, diary-like arrangement */}
+                <div className="ml-[52px] space-y-3 mb-4">
                   {artworks.map((artwork, i) => {
                     const artworkStart = stopStartMinutes + i * parseInt(artwork.viewingTime || '10');
                     const timeStr = `${Math.floor(artworkStart / 60)}:${String(artworkStart % 60).padStart(2, '0')}`;
                     if (i === artworks.length - 1) {
                       currentMinutes = artworkStart + parseInt(artwork.viewingTime || '10') + 8;
                     }
+                    const cardRotations = [0.8, -1.2, 0.5, -0.8, 1];
 
                     return (
                       <motion.div
                         key={artwork.id}
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
+                        initial={{ opacity: 0, y: 8, rotate: cardRotations[i % cardRotations.length] }}
+                        animate={{ opacity: 1, y: 0, rotate: cardRotations[i % cardRotations.length] }}
+                        whileHover={{ rotate: 0, scale: 1.01 }}
                         transition={{ duration: 0.35, delay: 0.7 + stopIndex * 0.12 + i * 0.06 }}
-                        className="bg-card border border-border rounded-lg overflow-hidden hover:shadow-sm transition-all group"
+                        className="bg-card border border-border rounded-lg overflow-hidden hover:shadow-md transition-all group"
                       >
                         <div className="flex gap-0">
                           <div className="w-20 sm:w-28 flex-shrink-0 relative">
