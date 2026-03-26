@@ -44,13 +44,13 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className="sticky top-0 z-50 backdrop-blur-md bg-background/90 border-b border-border">
+      <nav className="sticky top-0 z-50 backdrop-blur-md bg-background/92 border-b border-border/70">
         <div className="container mx-auto px-4 h-14 flex items-center justify-between">
-          <Link to="/" className="font-display text-xl font-semibold text-foreground tracking-tight">
+          <Link to="/" className="font-display text-xl font-bold text-foreground tracking-tight hover:text-primary transition-colors">
             Artlas
           </Link>
 
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-5">
             <Link
               to="/"
               className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${
@@ -72,7 +72,7 @@ const Navbar = () => {
 
             {editing ? (
               <div className="flex items-center gap-1 bg-secondary rounded-full px-2.5 py-1">
-                <MapPin size={12} className="text-muted-foreground flex-shrink-0" />
+                <MapPin size={12} className="text-primary/60 flex-shrink-0" />
                 <input
                   ref={inputRef}
                   value={cityInput}
@@ -88,9 +88,9 @@ const Navbar = () => {
             ) : (
               <button
                 onClick={handleEdit}
-                className="flex items-center gap-1 text-xs text-muted-foreground bg-secondary px-2.5 py-1.5 rounded-full hover:bg-accent transition-colors group"
+                className="flex items-center gap-1 text-xs text-muted-foreground bg-secondary/80 px-2.5 py-1.5 rounded-full hover:bg-accent transition-colors group"
               >
-                <MapPin size={11} />
+                <MapPin size={11} className="text-primary/50" />
                 <span>{location?.city || 'Set location'}</span>
                 <Pencil size={9} className="opacity-0 group-hover:opacity-100 transition-opacity" />
               </button>

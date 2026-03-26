@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { useApp } from '@/context/AppContext';
 import { allArtworks, modeDescriptions } from '@/data/mockData';
 import ArtworkCard from '@/components/ArtworkCard';
@@ -34,20 +35,32 @@ const Results = () => {
         <ArrowLeft size={14} /> Back
       </button>
 
-      <div className="max-w-2xl mx-auto text-center mb-10">
+      {/* Hero header */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="max-w-2xl mx-auto text-center mb-10"
+      >
         <p className="editorial-label mb-3">Curated Selection</p>
-        <h1 className="font-display text-3xl md:text-4xl font-semibold mb-3 tracking-tight">Your art awaits</h1>
+        <h1 className="font-display text-3xl md:text-4xl font-semibold mb-2 tracking-tight">Your art awaits</h1>
         <p className="text-muted-foreground text-sm">Select pieces that resonate, then build your route.</p>
-      </div>
+        <p className="font-hand text-lg text-primary/50 mt-2">✦ tap to collect</p>
+      </motion.div>
 
       {/* Mode switcher */}
-      <div className="flex justify-center mb-4">
-        <div className="inline-flex bg-secondary rounded-lg p-0.5">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.15 }}
+        className="flex justify-center mb-4"
+      >
+        <div className="inline-flex bg-secondary rounded-lg p-0.5 shadow-sm">
           {(['precise', 'balanced', 'stretch'] as Mode[]).map((m) => (
             <button
               key={m}
               onClick={() => { setMode(m); setExpandedArtwork(null); }}
-              className={`px-4 py-2 text-sm font-medium transition-all rounded-md ${
+              className={`px-5 py-2 text-sm font-medium transition-all rounded-md ${
                 mode === m
                   ? 'bg-card text-foreground shadow-sm'
                   : 'text-muted-foreground hover:text-foreground'
@@ -57,29 +70,34 @@ const Results = () => {
             </button>
           ))}
         </div>
-      </div>
+      </motion.div>
 
       <p className="text-center text-sm text-muted-foreground mb-10 max-w-md mx-auto">{modeInfo.whyCard}</p>
 
-      {/* Artwork grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 mb-8">
+      {/* Artwork grid — editorial rhythm */}
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 mb-8">
         {filteredArtworks.map((artwork, i) => (
-          <div key={artwork.id} className="animate-fade-in" style={{ animationDelay: `${i * 40}ms` }}>
-            <ArtworkCard
-              artwork={artwork}
-              isSelected={!!selectedArtworks.find(a => a.id === artwork.id)}
-              onToggle={() => toggleArtwork(artwork)}
-              onContinue={() => setExpandedArtwork(expandedArtwork?.id === artwork.id ? null : artwork)}
-              isExpanded={expandedArtwork?.id === artwork.id}
-              index={i}
-            />
-          </div>
+          <ArtworkCard
+            key={artwork.id}
+            artwork={artwork}
+            isSelected={!!selectedArtworks.find(a => a.id === artwork.id)}
+            onToggle={() => toggleArtwork(artwork)}
+            onContinue={() => setExpandedArtwork(expandedArtwork?.id === artwork.id ? null : artwork)}
+            isExpanded={expandedArtwork?.id === artwork.id}
+            index={i}
+          />
         ))}
       </div>
 
       {/* Expanded nearby artworks */}
       {expandedArtwork && nearbyArtworks.length > 0 && (
-        <div ref={nearbyRef} className="animate-fade-in note-card mb-8">
+        <motion.div
+          ref={nearbyRef}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="note-card mb-8"
+        >
           <div className="flex items-start justify-between mb-4">
             <div>
               <p className="editorial-label mb-1">Similar works nearby</p>
@@ -92,7 +110,7 @@ const Results = () => {
               Close
             </button>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {nearbyArtworks.map((artwork, i) => (
               <ArtworkCard
                 key={artwork.id}
@@ -103,24 +121,29 @@ const Results = () => {
               />
             ))}
           </div>
-        </div>
+        </motion.div>
       )}
 
       {/* Floating selection bar */}
       {selectedArtworks.length > 0 && (
-        <div className="fixed bottom-6 left-0 right-0 flex justify-center z-50 animate-fade-in px-4">
-          <div className="bg-foreground text-background px-5 py-3 rounded-lg shadow-lg flex items-center gap-4">
-            <span className="text-sm">
-              {selectedArtworks.length} {selectedArtworks.length === 1 ? 'artwork' : 'artworks'} selected
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35 }}
+          className="fixed bottom-6 left-0 right-0 flex justify-center z-50 px-4"
+        >
+          <div className="bg-foreground text-background px-5 py-3 rounded-xl shadow-xl flex items-center gap-4">
+            <span className="text-sm font-medium">
+              {selectedArtworks.length} {selectedArtworks.length === 1 ? 'artwork' : 'artworks'} collected
             </span>
             <button
               onClick={() => navigate('/route')}
-              className="bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm font-medium hover:bg-primary/90 transition-colors flex items-center gap-1.5"
+              className="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors flex items-center gap-1.5"
             >
               Plan route <ArrowRight size={13} />
             </button>
           </div>
-        </div>
+        </motion.div>
       )}
     </div>
   );

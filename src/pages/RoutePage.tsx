@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Clock, MapPin, Download, Share2, Heart, Eye, Footprints, Train } from 'lucide-react';
+import { ArrowLeft, Clock, MapPin, Download, Share2, Heart, Eye, Footprints, Train, Navigation } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { useApp } from '@/context/AppContext';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
@@ -60,7 +61,7 @@ const RoutePage = () => {
   const handleSave = () => {
     saveRoute(buildRoute());
     setSaved(true);
-    toast({ title: 'Route saved', description: 'Find it in your saved routes.' });
+    toast({ title: 'Route saved ✦', description: 'Find it in your saved routes.' });
   };
 
   const handleDownload = () => {
@@ -87,162 +88,237 @@ const RoutePage = () => {
   const dateStr = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 
   return (
-    <div className="min-h-[calc(100vh-3.5rem)] px-4 py-8 max-w-3xl mx-auto">
-      <button onClick={() => navigate('/results')} className="flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors text-sm">
-        <ArrowLeft size={14} /> Back to artworks
-      </button>
+    <div className="min-h-[calc(100vh-3.5rem)]">
+      {/* Cover section */}
+      <motion.section
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.7 }}
+        className="relative px-4 pt-8 pb-12 max-w-3xl mx-auto"
+      >
+        <button onClick={() => navigate('/results')} className="flex items-center gap-2 text-muted-foreground hover:text-foreground mb-10 transition-colors text-sm">
+          <ArrowLeft size={14} /> Back to artworks
+        </button>
 
-      {/* Header */}
-      <div className="mb-10">
-        <p className="editorial-label mb-3">Your Itinerary</p>
-        <h1 className="font-display text-3xl md:text-4xl font-semibold mb-2 tracking-tight">My Cultural Route</h1>
-        <p className="text-muted-foreground text-sm">{dateStr}</p>
-      </div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="text-center mb-8"
+        >
+          <p className="font-hand text-xl text-primary/50 mb-3">✦ your itinerary</p>
+          <p className="editorial-label mb-4">Personal Route</p>
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold mb-3 tracking-tight leading-[1.1]">
+            My Cultural Route
+          </h1>
+          <p className="text-muted-foreground text-sm">{dateStr}</p>
+        </motion.div>
 
-      {/* Duration tabs */}
-      <div className="flex gap-1 mb-8 bg-secondary rounded-lg p-0.5 max-w-md">
-        {durations.map((d) => (
-          <button
-            key={d.key}
-            onClick={() => setSelectedDuration(d.key)}
-            className={`flex-1 px-3 py-2 text-sm font-medium transition-all rounded-md ${
-              selectedDuration === d.key
-                ? 'bg-card text-foreground shadow-sm'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            {d.label}
-          </button>
-        ))}
-      </div>
+        {/* Artwork preview strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className="flex justify-center gap-2 mb-8"
+        >
+          {selectedArtworks.slice(0, 5).map((art, i) => (
+            <div
+              key={art.id}
+              className="w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden border-2 border-card shadow-sm"
+              style={{ transform: `rotate(${(i - 2) * 3}deg)` }}
+            >
+              <img src={art.image} alt={art.title} className="w-full h-full object-cover" />
+            </div>
+          ))}
+          {selectedArtworks.length > 5 && (
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-lg bg-secondary flex items-center justify-center text-sm text-muted-foreground font-medium border border-border">
+              +{selectedArtworks.length - 5}
+            </div>
+          )}
+        </motion.div>
 
-      {/* Route summary */}
-      <div className="grid grid-cols-3 gap-4 mb-8 p-5 bg-card border border-border rounded-lg">
-        <div className="text-center">
-          <span className="font-display text-2xl font-semibold block">{routeStops.length}</span>
-          <span className="text-xs text-muted-foreground">{routeStops.length === 1 ? 'Venue' : 'Venues'}</span>
+        {/* Duration tabs */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+          className="flex justify-center mb-6"
+        >
+          <div className="flex gap-1 bg-secondary rounded-lg p-0.5 shadow-sm">
+            {durations.map((d) => (
+              <button
+                key={d.key}
+                onClick={() => setSelectedDuration(d.key)}
+                className={`px-4 py-2 text-sm font-medium transition-all rounded-md ${
+                  selectedDuration === d.key
+                    ? 'bg-card text-foreground shadow-sm'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                {d.label}
+              </button>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Route summary */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.5 }}
+          className="grid grid-cols-3 gap-4 p-5 bg-card border border-border rounded-xl shadow-sm max-w-md mx-auto"
+        >
+          <div className="text-center">
+            <span className="font-display text-2xl font-semibold block">{routeStops.length}</span>
+            <span className="text-[11px] text-muted-foreground">{routeStops.length === 1 ? 'Venue' : 'Venues'}</span>
+          </div>
+          <div className="text-center border-x border-border">
+            <span className="font-display text-2xl font-semibold block">{totalArtworks}</span>
+            <span className="text-[11px] text-muted-foreground">Artworks</span>
+          </div>
+          <div className="text-center">
+            <span className="font-display text-2xl font-semibold block">{durations.find(d => d.key === selectedDuration)?.label}</span>
+            <span className="text-[11px] text-muted-foreground">Duration</span>
+          </div>
+        </motion.div>
+      </motion.section>
+
+      {/* Transition divider */}
+      <div className="max-w-3xl mx-auto px-4">
+        <div className="flex items-center gap-3 my-6">
+          <div className="flex-1 border-t border-border" />
+          <span className="font-hand text-lg text-muted-foreground">your stops</span>
+          <div className="flex-1 border-t border-border" />
         </div>
-        <div className="text-center">
-          <span className="font-display text-2xl font-semibold block">{totalArtworks}</span>
-          <span className="text-xs text-muted-foreground">Artworks</span>
-        </div>
-        <div className="text-center">
-          <span className="font-display text-2xl font-semibold block">{durations.find(d => d.key === selectedDuration)?.label}</span>
-          <span className="text-xs text-muted-foreground">Duration</span>
-        </div>
       </div>
-
-      <div className="editorial-divider mb-8" />
 
       {/* Timeline itinerary */}
-      <div className="relative animate-fade-in">
-        {/* Vertical line */}
-        <div className="absolute left-[18px] top-0 bottom-0 w-px bg-border" />
+      <section className="px-4 max-w-3xl mx-auto pb-8">
+        <div className="relative">
+          {/* Vertical timeline line */}
+          <div className="absolute left-[18px] top-4 bottom-4 w-px bg-gradient-to-b from-primary/30 via-border to-border" />
 
-        {routeStops.map(([museum, artworks], stopIndex) => {
-          const stopStartMinutes = currentMinutes;
+          {routeStops.map(([museum, artworks], stopIndex) => {
+            const stopStartMinutes = currentMinutes;
+            const startTimeStr = `${Math.floor(stopStartMinutes / 60)}:${String(stopStartMinutes % 60).padStart(2, '0')}`;
 
-          return (
-            <div key={museum} className="relative mb-10 last:mb-0">
-              {/* Timeline node */}
-              <div className="flex items-start gap-4 mb-4">
-                <div className="relative z-10 w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-semibold flex-shrink-0">
-                  {stopIndex + 1}
-                </div>
-                <div className="flex-1 min-w-0 pt-1">
-                  <h3 className="font-display text-lg font-semibold">{museum}</h3>
-                  <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
-                    <MapPin size={10} /> {artworks[0].museumAddress}
-                  </p>
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    <Clock size={10} className="inline mr-1" />{dwellTimes[selectedDuration]} suggested · {artworks.length} {artworks.length === 1 ? 'work' : 'works'}
-                  </p>
-                </div>
-              </div>
-
-              {/* Artwork cards */}
-              <div className="ml-[42px] space-y-3 mb-4">
-                {artworks.map((artwork, i) => {
-                  const artworkStart = stopStartMinutes + i * parseInt(artwork.viewingTime || '10');
-                  const timeStr = `${Math.floor(artworkStart / 60)}:${String(artworkStart % 60).padStart(2, '0')}`;
-                  if (i === artworks.length - 1) {
-                    currentMinutes = artworkStart + parseInt(artwork.viewingTime || '10') + 8;
-                  }
-
-                  return (
-                    <div
-                      key={artwork.id}
-                      className="bg-card border border-border rounded-lg overflow-hidden hover:shadow-sm transition-all"
-                    >
-                      <div className="flex gap-0">
-                        <div className="w-24 sm:w-32 flex-shrink-0 relative">
-                          <img src={artwork.image} alt={artwork.title} className="w-full h-full object-cover" />
-                          <span className="absolute bottom-1.5 left-1.5 text-[10px] bg-background/80 backdrop-blur-sm px-1.5 py-0.5 rounded-sm text-muted-foreground font-medium">
-                            {timeStr}
-                          </span>
-                        </div>
-                        <div className="flex-1 p-3 sm:p-4 min-w-0 space-y-1">
-                          <h4 className="font-display text-base font-semibold leading-tight">{artwork.title}</h4>
-                          <p className="text-xs text-muted-foreground">{artwork.artist}, {artwork.year}</p>
-                          <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                            <span className="flex items-center gap-1">
-                              <Eye size={10} /> {artwork.viewingTime || '10 min'}
-                            </span>
-                            {artwork.museumFloor && (
-                              <span className="flex items-center gap-1">
-                                <MapPin size={9} /> {artwork.museumFloor}
-                              </span>
-                            )}
-                          </div>
-                          <p className="text-xs text-muted-foreground leading-relaxed italic pt-1.5 border-t border-border mt-1.5">
-                            {artwork.whyAppeared}
-                          </p>
-                        </div>
-                      </div>
+            return (
+              <motion.div
+                key={museum}
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 0.6 + stopIndex * 0.12 }}
+                className="relative mb-8 last:mb-0"
+              >
+                {/* Timeline node */}
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="relative z-10 w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-semibold flex-shrink-0 shadow-sm">
+                    {stopIndex + 1}
+                  </div>
+                  <div className="flex-1 min-w-0 pt-0.5">
+                    <div className="flex items-baseline gap-2 mb-0.5">
+                      <h3 className="font-display text-lg font-semibold">{museum}</h3>
+                      <span className="text-xs text-muted-foreground font-hand text-base">@ {startTimeStr}</span>
                     </div>
-                  );
-                })}
-              </div>
-
-              {/* Transport connector */}
-              {stopIndex < routeStops.length - 1 && (
-                <div className="ml-[42px] flex items-center gap-2 py-2 mb-2">
-                  <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-secondary px-3 py-1.5 rounded-full">
-                    {stopIndex % 2 === 0 ? <Footprints size={12} /> : <Train size={12} />}
-                    <span>{stopIndex % 2 === 0 ? 'Walk' : 'Subway'} · ~{8 + stopIndex * 4} min</span>
+                    <p className="text-[11px] text-muted-foreground flex items-center gap-1">
+                      <MapPin size={9} /> {artworks[0].museumAddress}
+                    </p>
+                    <p className="text-[11px] text-muted-foreground mt-0.5">
+                      <Clock size={9} className="inline mr-1" />{dwellTimes[selectedDuration]} suggested · {artworks.length} {artworks.length === 1 ? 'work' : 'works'}
+                    </p>
                   </div>
                 </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
+
+                {/* Artwork cards */}
+                <div className="ml-[52px] space-y-2.5 mb-4">
+                  {artworks.map((artwork, i) => {
+                    const artworkStart = stopStartMinutes + i * parseInt(artwork.viewingTime || '10');
+                    const timeStr = `${Math.floor(artworkStart / 60)}:${String(artworkStart % 60).padStart(2, '0')}`;
+                    if (i === artworks.length - 1) {
+                      currentMinutes = artworkStart + parseInt(artwork.viewingTime || '10') + 8;
+                    }
+
+                    return (
+                      <motion.div
+                        key={artwork.id}
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.35, delay: 0.7 + stopIndex * 0.12 + i * 0.06 }}
+                        className="bg-card border border-border rounded-lg overflow-hidden hover:shadow-sm transition-all group"
+                      >
+                        <div className="flex gap-0">
+                          <div className="w-20 sm:w-28 flex-shrink-0 relative">
+                            <img src={artwork.image} alt={artwork.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                            <span className="absolute bottom-1.5 left-1.5 text-[9px] bg-background/85 backdrop-blur-sm px-1.5 py-0.5 rounded-sm text-muted-foreground font-medium">
+                              {timeStr}
+                            </span>
+                          </div>
+                          <div className="flex-1 p-3 min-w-0 space-y-0.5">
+                            <h4 className="font-display text-sm sm:text-[15px] font-semibold leading-tight">{artwork.title}</h4>
+                            <p className="text-[11px] text-muted-foreground">{artwork.artist}, {artwork.year}</p>
+                            <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
+                              <span className="flex items-center gap-1">
+                                <Eye size={9} /> {artwork.viewingTime || '10 min'}
+                              </span>
+                              {artwork.museumFloor && (
+                                <span className="flex items-center gap-1">
+                                  <MapPin size={8} /> {artwork.museumFloor}
+                                </span>
+                              )}
+                            </div>
+                            <p className="text-[10px] text-muted-foreground/70 leading-relaxed italic pt-1 border-t border-border/50 mt-1">
+                              {artwork.whyAppeared}
+                            </p>
+                          </div>
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+
+                {/* Transport connector */}
+                {stopIndex < routeStops.length - 1 && (
+                  <div className="ml-[52px] flex items-center gap-2 py-1 mb-2">
+                    <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground bg-secondary/70 px-3 py-1.5 rounded-full">
+                      {stopIndex % 2 === 0 ? <Footprints size={11} /> : <Train size={11} />}
+                      <span>{stopIndex % 2 === 0 ? 'Walk' : 'Subway'} · ~{8 + stopIndex * 4} min</span>
+                      <Navigation size={9} className="ml-1 text-muted-foreground/50" />
+                    </div>
+                  </div>
+                )}
+              </motion.div>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Actions */}
-      <div className="editorial-divider mt-10 mb-6" />
-      <div className="flex flex-wrap gap-3 justify-center mb-8">
-        <Button onClick={handleSave} disabled={saved} variant={saved ? 'secondary' : 'default'} size="sm">
-          <Heart size={14} className="mr-1.5" />
-          {saved ? 'Saved' : 'Save route'}
-        </Button>
-        <Button variant="outline" size="sm" onClick={() => setShareOpen(true)}>
-          <Share2 size={14} className="mr-1.5" />
-          Share
-        </Button>
-        <Button variant="outline" size="sm" onClick={handleDownload}>
-          <Download size={14} className="mr-1.5" />
-          Download PDF
-        </Button>
-      </div>
+      <section className="px-4 max-w-3xl mx-auto pb-12">
+        <div className="editorial-divider mb-6" />
+        <div className="flex flex-wrap gap-3 justify-center mb-8">
+          <Button onClick={handleSave} disabled={saved} variant={saved ? 'secondary' : 'default'} size="sm">
+            <Heart size={14} className="mr-1.5" />
+            {saved ? 'Saved ✦' : 'Save route'}
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => setShareOpen(true)}>
+            <Share2 size={14} className="mr-1.5" />
+            Share
+          </Button>
+          <Button variant="outline" size="sm" onClick={handleDownload}>
+            <Download size={14} className="mr-1.5" />
+            Download PDF
+          </Button>
+        </div>
 
-      <div className="text-center pb-8">
-        <button
-          onClick={() => { clearSelection(); navigate('/'); }}
-          className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-        >
-          Start a new route →
-        </button>
-      </div>
+        <div className="text-center pb-8">
+          <button
+            onClick={() => { clearSelection(); navigate('/'); }}
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors font-hand text-lg"
+          >
+            Start a new route →
+          </button>
+        </div>
+      </section>
 
       <ShareModal open={shareOpen} onOpenChange={setShareOpen} title={route.name} />
     </div>
