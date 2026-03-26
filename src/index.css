@@ -127,3 +127,46 @@
     animation: gentle-pulse 3s ease-in-out infinite;
   }
 }
+
+/* Scattered editorial grid */
+.scattered-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.25rem 1rem;
+  align-items: start;
+}
+
+.scattered-item {
+  transform: translateY(var(--scatter-offset, 0px));
+}
+
+.scattered-sm {
+  grid-column: span 3;
+}
+.scattered-md {
+  grid-column: span 4;
+}
+.scattered-lg {
+  grid-column: span 5;
+}
+
+@media (max-width: 1024px) {
+  .scattered-sm { grid-column: span 4; }
+  .scattered-md { grid-column: span 4; }
+  .scattered-lg { grid-column: span 6; }
+}
+
+@media (max-width: 640px) {
+  .scattered-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  .scattered-sm,
+  .scattered-md,
+  .scattered-lg {
+    grid-column: span 1;
+  }
+  .scattered-item {
+    transform: none;
+  }
+}
