@@ -58,9 +58,10 @@ const Results = () => {
         transition={{ duration: 0.6 }}
         className="max-w-2xl mx-auto text-center mb-12"
       >
-        <p className="editorial-label mb-3">Curated for you</p>
+        <span className="font-hand text-base text-primary/40 mb-2">~ curated for you ~</span>
         <h1 className="font-display text-3xl md:text-4xl font-semibold mb-2 tracking-tight">Your art awaits</h1>
         <p className="text-muted-foreground text-sm">Hover to explore, tap to collect.</p>
+        <div className="w-16 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent mt-3" />
       </motion.div>
 
       {/* Mode switcher */}

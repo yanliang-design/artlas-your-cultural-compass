@@ -185,9 +185,9 @@ const RoutePage = () => {
       {/* Transition divider */}
       <div className="max-w-3xl mx-auto px-4">
         <div className="flex items-center gap-3 my-6">
-          <div className="flex-1 border-t border-border" />
-          <span className="font-hand text-lg text-muted-foreground">your stops</span>
-          <div className="flex-1 border-t border-border" />
+          <div className="flex-1 border-t border-dashed border-border" />
+          <span className="font-hand text-lg text-muted-foreground">↓ your stops ↓</span>
+          <div className="flex-1 border-t border-dashed border-border" />
         </div>
       </div>
 
