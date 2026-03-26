@@ -74,21 +74,30 @@ const Results = () => {
 
       <p className="text-center text-sm text-muted-foreground mb-10 max-w-md mx-auto">{modeInfo.whyCard}</p>
 
-      {/* Artwork scattered layout */}
-      <div className="columns-2 sm:columns-3 lg:columns-4 xl:columns-5 gap-3 sm:gap-4 mb-8 [column-fill:_balance]">
-        {filteredArtworks.map((artwork, i) => (
-          <div key={artwork.id} className="break-inside-avoid mb-3 sm:mb-4">
-            <ArtworkCard
-              artwork={artwork}
-              isSelected={!!selectedArtworks.find(a => a.id === artwork.id)}
-              onToggle={() => toggleArtwork(artwork)}
-              onContinue={() => setExpandedArtwork(expandedArtwork?.id === artwork.id ? null : artwork)}
-              isExpanded={expandedArtwork?.id === artwork.id}
-              index={i}
-              scattered
-            />
-          </div>
-        ))}
+      {/* Artwork scattered editorial layout */}
+      <div className="scattered-grid mb-8">
+        {filteredArtworks.map((artwork, i) => {
+          const sizePattern: Array<'sm' | 'md' | 'lg'> = ['md', 'sm', 'lg', 'sm', 'md', 'sm', 'sm', 'lg', 'md', 'sm', 'md', 'sm'];
+          const size = sizePattern[i % sizePattern.length];
+          return (
+            <div
+              key={artwork.id}
+              className={`scattered-item scattered-${size}`}
+              style={{ '--scatter-offset': `${((i * 17 + 5) % 30) - 15}px` } as React.CSSProperties}
+            >
+              <ArtworkCard
+                artwork={artwork}
+                isSelected={!!selectedArtworks.find(a => a.id === artwork.id)}
+                onToggle={() => toggleArtwork(artwork)}
+                onContinue={() => setExpandedArtwork(expandedArtwork?.id === artwork.id ? null : artwork)}
+                isExpanded={expandedArtwork?.id === artwork.id}
+                index={i}
+                scattered
+                size={size}
+              />
+            </div>
+          );
+        })}
       </div>
 
       {/* Expanded nearby artworks */}
