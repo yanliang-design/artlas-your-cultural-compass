@@ -107,7 +107,6 @@ const RoutePage = () => {
           className="text-center mb-8"
         >
           <p className="font-hand text-xl text-primary/50 mb-3">✦ your itinerary</p>
-          <p className="editorial-label mb-4">Personal Route</p>
           <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold mb-3 tracking-tight leading-[1.1]">
             My Cultural Route
           </h1>
