@@ -39,6 +39,13 @@ const Index = () => {
 
   return (
     <div className="min-h-[calc(100vh-3.5rem)] flex flex-col relative">
+      {/* Hand-drawn decorative elements */}
+      <div className="absolute top-16 left-8 font-hand text-4xl text-primary/[0.08] select-none pointer-events-none hidden lg:block animate-float">✧</div>
+      <div className="absolute top-[45%] right-6 font-hand text-3xl text-primary/[0.06] select-none pointer-events-none hidden lg:block" style={{ animationDelay: '1.5s' }}>～</div>
+      <div className="absolute bottom-32 left-12 font-hand text-2xl text-primary/[0.07] select-none pointer-events-none hidden lg:block animate-float" style={{ animationDelay: '3s' }}>◇</div>
+      <div className="absolute top-[25%] left-[15%] font-hand text-lg text-primary/[0.05] select-none pointer-events-none hidden xl:block">· · ·</div>
+      <div className="absolute bottom-[20%] right-[12%] font-hand text-xl text-primary/[0.06] select-none pointer-events-none hidden xl:block">✦</div>
+
       {/* Hero background illustration */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <div

@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { generateRoutePDF } from '@/lib/generatePDF';
 import ShareModal from '@/components/ShareModal';
+import routeBg from '@/assets/route-bg.png';
 import type { SavedRoute } from '@/data/mockData';
 
 const durations = [
@@ -88,13 +89,28 @@ const RoutePage = () => {
   const dateStr = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 
   return (
-    <div className="min-h-[calc(100vh-3.5rem)]">
+    <div className="min-h-[calc(100vh-3.5rem)] relative">
+      {/* Background illustration */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div
+          className="absolute inset-0 bg-top bg-cover bg-no-repeat opacity-35"
+          style={{ backgroundImage: `url(${routeBg})` }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/70 to-background" />
+      </div>
+
+      {/* Hand-drawn decorations */}
+      <div className="absolute top-24 left-6 font-hand text-3xl text-primary/[0.12] select-none pointer-events-none hidden lg:block animate-float">✦</div>
+      <div className="absolute top-[30%] right-10 font-hand text-2xl text-primary/[0.08] select-none pointer-events-none hidden lg:block">～✧</div>
+      <div className="absolute top-[55%] left-10 font-hand text-xl text-primary/[0.1] select-none pointer-events-none hidden lg:block animate-float" style={{ animationDelay: '2s' }}>◇</div>
+      <div className="absolute top-[75%] right-8 font-hand text-lg text-primary/[0.07] select-none pointer-events-none hidden lg:block">· · ·</div>
+
       {/* Cover section */}
       <motion.section
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.7 }}
-        className="relative px-4 pt-8 pb-12 max-w-3xl mx-auto"
+        className="relative z-10 px-4 pt-8 pb-12 max-w-4xl mx-auto"
       >
         <button onClick={() => navigate('/results')} className="flex items-center gap-2 text-muted-foreground hover:text-foreground mb-10 transition-colors text-sm">
           <ArrowLeft size={14} /> Back to artworks
@@ -165,7 +181,7 @@ const RoutePage = () => {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.5 }}
-          className="grid grid-cols-3 gap-4 p-5 bg-card border border-border rounded-xl shadow-sm max-w-md mx-auto"
+          className="grid grid-cols-3 gap-4 p-5 bg-card/80 backdrop-blur-sm border border-border rounded-xl shadow-sm max-w-md mx-auto"
         >
           <div className="text-center">
             <span className="font-display text-2xl font-semibold block">{routeStops.length}</span>
@@ -183,7 +199,7 @@ const RoutePage = () => {
       </motion.section>
 
       {/* Transition divider */}
-      <div className="max-w-3xl mx-auto px-4">
+      <div className="relative z-10 max-w-4xl mx-auto px-4">
         <div className="flex items-center gap-3 my-6">
           <div className="flex-1 border-t border-dashed border-border" />
           <span className="font-hand text-lg text-muted-foreground">↓ your stops ↓</span>
@@ -191,8 +207,8 @@ const RoutePage = () => {
         </div>
       </div>
 
-      {/* Timeline itinerary */}
-      <section className="px-4 max-w-3xl mx-auto pb-8">
+      {/* Timeline itinerary — wider cards */}
+      <section className="relative z-10 px-4 max-w-4xl mx-auto pb-8">
         <div className="relative">
           {/* Vertical timeline line */}
           <div className="absolute left-[18px] top-4 bottom-4 w-px bg-gradient-to-b from-primary/30 via-border to-border" />
@@ -228,7 +244,7 @@ const RoutePage = () => {
                   </div>
                 </div>
 
-                {/* Artwork cards — relaxed, diary-like arrangement */}
+                {/* Artwork cards — wider layout */}
                 <div className="ml-[52px] space-y-3 mb-4">
                   {artworks.map((artwork, i) => {
                     const artworkStart = stopStartMinutes + i * parseInt(artwork.viewingTime || '10');
@@ -236,7 +252,7 @@ const RoutePage = () => {
                     if (i === artworks.length - 1) {
                       currentMinutes = artworkStart + parseInt(artwork.viewingTime || '10') + 8;
                     }
-                    const cardRotations = [0.8, -1.2, 0.5, -0.8, 1];
+                    const cardRotations = [0.5, -0.8, 0.3, -0.5, 0.7];
 
                     return (
                       <motion.div
@@ -245,29 +261,29 @@ const RoutePage = () => {
                         animate={{ opacity: 1, y: 0, rotate: cardRotations[i % cardRotations.length] }}
                         whileHover={{ rotate: 0, scale: 1.01 }}
                         transition={{ duration: 0.35, delay: 0.7 + stopIndex * 0.12 + i * 0.06 }}
-                        className="bg-card border border-border rounded-lg overflow-hidden hover:shadow-md transition-all group"
+                        className="bg-card/90 backdrop-blur-sm border border-border rounded-lg overflow-hidden hover:shadow-md transition-all group"
                       >
                         <div className="flex gap-0">
-                          <div className="w-20 sm:w-28 flex-shrink-0 relative">
+                          <div className="w-28 sm:w-36 flex-shrink-0 relative">
                             <img src={artwork.image} alt={artwork.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                             <span className="absolute bottom-1.5 left-1.5 text-[9px] bg-background/85 backdrop-blur-sm px-1.5 py-0.5 rounded-sm text-muted-foreground font-medium">
                               {timeStr}
                             </span>
                           </div>
-                          <div className="flex-1 p-3 min-w-0 space-y-0.5">
-                            <h4 className="font-display text-sm sm:text-[15px] font-semibold leading-tight">{artwork.title}</h4>
-                            <p className="text-[11px] text-muted-foreground">{artwork.artist}, {artwork.year}</p>
-                            <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
+                          <div className="flex-1 p-4 min-w-0 space-y-1">
+                            <h4 className="font-display text-[15px] sm:text-base font-semibold leading-tight">{artwork.title}</h4>
+                            <p className="text-xs text-muted-foreground">{artwork.artist}, {artwork.year}</p>
+                            <div className="flex items-center gap-3 text-xs text-muted-foreground">
                               <span className="flex items-center gap-1">
-                                <Eye size={9} /> {artwork.viewingTime || '10 min'}
+                                <Eye size={10} /> {artwork.viewingTime || '10 min'}
                               </span>
                               {artwork.museumFloor && (
                                 <span className="flex items-center gap-1">
-                                  <MapPin size={8} /> {artwork.museumFloor}
+                                  <MapPin size={9} /> {artwork.museumFloor}
                                 </span>
                               )}
                             </div>
-                            <p className="text-[10px] text-muted-foreground/70 leading-relaxed italic pt-1 border-t border-border/50 mt-1">
+                            <p className="text-[11px] text-muted-foreground/70 leading-relaxed italic pt-1.5 border-t border-border/50 mt-1.5">
                               {artwork.whyAppeared}
                             </p>
                           </div>
@@ -294,7 +310,7 @@ const RoutePage = () => {
       </section>
 
       {/* Actions */}
-      <section className="px-4 max-w-3xl mx-auto pb-12">
+      <section className="relative z-10 px-4 max-w-4xl mx-auto pb-12">
         <div className="editorial-divider mb-6" />
         <div className="flex flex-wrap gap-3 justify-center mb-8">
           <Button onClick={handleSave} disabled={saved} variant={saved ? 'secondary' : 'default'} size="sm">

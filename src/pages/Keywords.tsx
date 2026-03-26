@@ -27,7 +27,10 @@ const Keywords = () => {
   };
 
   return (
-    <div className="min-h-[calc(100vh-3.5rem)] px-4 py-8 max-w-xl mx-auto">
+    <div className="min-h-[calc(100vh-3.5rem)] px-4 py-8 max-w-xl mx-auto relative">
+      {/* Hand-drawn decorations */}
+      <div className="absolute top-20 right-6 font-hand text-2xl text-primary/[0.08] select-none pointer-events-none hidden lg:block animate-float">✦</div>
+      <div className="absolute top-[60%] left-4 font-hand text-xl text-primary/[0.06] select-none pointer-events-none hidden lg:block">～✧</div>
       <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors text-sm">
         <ArrowLeft size={14} /> Back
       </button>

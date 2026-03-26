@@ -31,7 +31,11 @@ const Favorites = () => {
   }
 
   return (
-    <div className="min-h-[calc(100vh-3.5rem)] px-4 py-8 max-w-3xl mx-auto">
+    <div className="min-h-[calc(100vh-3.5rem)] px-4 py-8 max-w-3xl mx-auto relative">
+      {/* Hand-drawn decorations */}
+      <div className="absolute top-16 right-8 font-hand text-3xl text-primary/[0.08] select-none pointer-events-none hidden lg:block animate-float">✧</div>
+      <div className="absolute top-[50%] left-6 font-hand text-2xl text-primary/[0.06] select-none pointer-events-none hidden lg:block">～</div>
+      <div className="absolute bottom-24 right-12 font-hand text-xl text-primary/[0.07] select-none pointer-events-none hidden lg:block animate-float" style={{ animationDelay: '2s' }}>◇</div>
       <div className="mb-10 text-center">
         <span className="font-hand text-lg text-primary/40">~ your collection ~</span>
         <h1 className="font-display text-3xl md:text-4xl font-semibold mt-1">Saved Routes</h1>

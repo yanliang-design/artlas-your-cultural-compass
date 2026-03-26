@@ -128,11 +128,18 @@
   }
 }
 
+/* Results page dark background */
+.results-dark-bg {
+  background: hsl(20 8% 8%);
+  position: relative;
+  overflow: hidden;
+}
+
 /* Exhibition wall — curated scattered layout */
 .exhibition-wall {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  gap: 2rem 1.5rem;
+  gap: 2.5rem 2rem;
   align-items: start;
 }
 
