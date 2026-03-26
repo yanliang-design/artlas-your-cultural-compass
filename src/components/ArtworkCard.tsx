@@ -12,6 +12,7 @@ interface ArtworkCardProps {
   index?: number;
   isExpanded?: boolean;
   scattered?: boolean;
+  size?: 'sm' | 'md' | 'lg';
 }
 
 const scatterStyles = [
@@ -29,7 +30,7 @@ const scatterStyles = [
   { rotate: -2.2, scale: 0.94, translateY: -10 },
 ];
 
-const ArtworkCard = ({ artwork, isSelected, onToggle, onContinue, index = 0, isExpanded, scattered }: ArtworkCardProps) => {
+const ArtworkCard = ({ artwork, isSelected, onToggle, onContinue, index = 0, isExpanded, scattered, size = 'md' }: ArtworkCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const [isTapped, setIsTapped] = useState(false);
   const isMobile = useIsMobile();
@@ -90,7 +91,7 @@ const ArtworkCard = ({ artwork, isSelected, onToggle, onContinue, index = 0, isE
         {/* Thumbnail image — always visible */}
         <div
           className={`overflow-hidden relative transition-all duration-500 ${
-            showExpanded ? 'aspect-[4/3]' : 'aspect-[3/4]'
+            showExpanded ? 'aspect-[4/3]' : size === 'lg' ? 'aspect-[4/5]' : size === 'sm' ? 'aspect-square' : 'aspect-[3/4]'
           }`}
           onClick={() => {
             if (showExpanded) onToggle();
