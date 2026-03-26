@@ -74,18 +74,20 @@ const Results = () => {
 
       <p className="text-center text-sm text-muted-foreground mb-10 max-w-md mx-auto">{modeInfo.whyCard}</p>
 
-      {/* Artwork grid — editorial rhythm */}
-      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 mb-8">
+      {/* Artwork scattered layout */}
+      <div className="columns-2 sm:columns-3 lg:columns-4 xl:columns-5 gap-3 sm:gap-4 mb-8 [column-fill:_balance]">
         {filteredArtworks.map((artwork, i) => (
-          <ArtworkCard
-            key={artwork.id}
-            artwork={artwork}
-            isSelected={!!selectedArtworks.find(a => a.id === artwork.id)}
-            onToggle={() => toggleArtwork(artwork)}
-            onContinue={() => setExpandedArtwork(expandedArtwork?.id === artwork.id ? null : artwork)}
-            isExpanded={expandedArtwork?.id === artwork.id}
-            index={i}
-          />
+          <div key={artwork.id} className="break-inside-avoid mb-3 sm:mb-4">
+            <ArtworkCard
+              artwork={artwork}
+              isSelected={!!selectedArtworks.find(a => a.id === artwork.id)}
+              onToggle={() => toggleArtwork(artwork)}
+              onContinue={() => setExpandedArtwork(expandedArtwork?.id === artwork.id ? null : artwork)}
+              isExpanded={expandedArtwork?.id === artwork.id}
+              index={i}
+              scattered
+            />
+          </div>
         ))}
       </div>
 
