@@ -42,10 +42,10 @@ const Index = () => {
       {/* Hero background illustration */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <div
-          className="absolute inset-0 bg-center bg-cover bg-no-repeat opacity-40"
+          className="absolute inset-0 bg-center bg-cover bg-no-repeat opacity-70"
           style={{ backgroundImage: `url(${heroBg})` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/60 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/10 via-background/40 to-background/95" />
       </div>
 
       <section className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-20 sm:py-28 text-center max-w-2xl mx-auto">
