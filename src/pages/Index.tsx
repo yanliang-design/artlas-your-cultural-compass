@@ -107,9 +107,9 @@ const Index = () => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.35 }}
-          className="text-muted-foreground max-w-md mb-3 text-[15px] leading-relaxed"
+          className="text-muted-foreground max-w-md mb-3 text-base sm:text-lg leading-relaxed"
         >
-          AI-curated itineraries shaped by your taste, time & location
+          AI-Powered Itineraries for the Curious Explorer
         </motion.p>
 
         {/* Handwritten accent */}
