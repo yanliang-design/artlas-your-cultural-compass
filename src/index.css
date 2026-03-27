@@ -164,26 +164,23 @@
 
 /* Tablet */
 @media (max-width: 1024px) {
-  .exhibition-wall {
-    grid-template-columns: repeat(6, 1fr);
+  .results-card-grid {
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem 1rem;
   }
-  .exhibition-item {
-    grid-column: span 2 !important;
-  }
-  .exhibition-item:nth-child(3n+1) {
-    grid-column: span 3 !important;
+  .results-card-item:nth-child(3n+2) {
+    margin-top: 1.5rem;
   }
 }
 
 /* Mobile */
 @media (max-width: 640px) {
-  .exhibition-wall {
+  .results-card-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 0.75rem;
   }
-  .exhibition-item {
-    grid-column: span 1 !important;
+  .results-card-item {
+    margin-top: 0 !important;
   }
   .nearby-cluster {
     grid-template-columns: 1fr 1fr;
