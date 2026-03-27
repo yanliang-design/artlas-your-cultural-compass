@@ -128,23 +128,22 @@
   }
 }
 
-/* Results page dark background */
-.results-dark-bg {
-  background: hsl(20 8% 8%);
-  position: relative;
-  overflow: hidden;
-}
-
-/* Exhibition wall — curated scattered layout */
-.exhibition-wall {
+/* Results card grid — scattered editorial feel */
+.results-card-grid {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 2.5rem 2rem;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2rem 1.5rem;
   align-items: start;
 }
 
-.exhibition-item {
-  /* Each item gets explicit grid-column via inline style */
+.results-card-item:nth-child(5n+1) {
+  margin-top: 1.5rem;
+}
+.results-card-item:nth-child(5n+3) {
+  margin-top: 2.5rem;
+}
+.results-card-item:nth-child(5n+5) {
+  margin-top: 0.5rem;
 }
 
 /* Nearby cluster — asymmetric mini curation */
