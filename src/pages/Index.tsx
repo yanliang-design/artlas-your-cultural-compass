@@ -65,16 +65,6 @@ const Index = () => {
           <span className="text-primary/40 text-sm">◆</span>
         </motion.div>
 
-        {/* Artlas wordmark */}
-        <motion.h2
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="font-hand text-4xl sm:text-5xl text-foreground/80 tracking-[0.08em] mb-8"
-        >
-          Artlas
-        </motion.h2>
-
         {/* Main headline */}
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
@@ -149,7 +139,7 @@ const Index = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.65 + i * 0.08 }}
               onClick={() => navigate(`/keywords?category=${card.key}`)}
-              className="group relative p-5 pb-4 rounded-xl border border-border bg-card/85 backdrop-blur-sm text-left hover-lift transition-all hover:border-primary/30 hover:shadow-md"
+              className="group relative p-5 pb-4 rounded-xl border border-border bg-white text-left hover-lift transition-all hover:border-primary/30 hover:shadow-md"
             >
               <div className="w-20 h-20 mx-auto mb-4 rounded-lg overflow-hidden">
                 <img src={card.icon} alt={card.title} className="w-full h-full object-contain" />
