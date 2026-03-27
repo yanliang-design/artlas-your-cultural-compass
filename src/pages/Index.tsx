@@ -6,11 +6,14 @@ import { useApp } from '@/context/AppContext';
 import LocationPrompt from '@/components/LocationPrompt';
 import { Input } from '@/components/ui/input';
 import heroBg from '@/assets/hero-bg.png';
+import iconFeeling from '@/assets/icon-feeling.png';
+import iconTheme from '@/assets/icon-theme.png';
+import iconType from '@/assets/icon-type.png';
 
 const categoryCards = [
-  { key: 'feeling', title: 'By Feeling', description: 'Peaceful, bold, dreamy…', emoji: '✧' },
-  { key: 'theme', title: 'By Theme', description: 'Nature, mythology, identity…', emoji: '◇' },
-  { key: 'type', title: 'By Type', description: 'Painting, sculpture, photo…', emoji: '○' },
+  { key: 'feeling', title: 'By Feeling', description: 'Peaceful, bold, dreamy…', icon: iconFeeling },
+  { key: 'theme', title: 'By Theme', description: 'Nature, mythology, identity…', icon: iconTheme },
+  { key: 'type', title: 'By Type', description: 'Painting, sculpture, photo…', icon: iconType },
 ];
 
 const Index = () => {
@@ -38,68 +41,48 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-[calc(100vh-3.5rem)] flex flex-col relative">
-      {/* Corner flourishes inspired by reference */}
-      <div className="absolute top-4 left-4 text-primary/[0.12] select-none pointer-events-none hidden md:block">
-        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.5">
-          <path d="M2 40 Q2 2 40 2" strokeLinecap="round" />
-          <path d="M6 50 Q6 6 50 6" strokeLinecap="round" />
-        </svg>
-      </div>
-      <div className="absolute top-4 right-4 text-primary/[0.12] select-none pointer-events-none hidden md:block" style={{ transform: 'scaleX(-1)' }}>
-        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.5">
-          <path d="M2 40 Q2 2 40 2" strokeLinecap="round" />
-          <path d="M6 50 Q6 6 50 6" strokeLinecap="round" />
-        </svg>
-      </div>
-      {/* Subtle floating accents */}
-      <div className="absolute top-[25%] left-[10%] font-hand text-lg text-primary/[0.06] select-none pointer-events-none hidden xl:block">handn</div>
-      <div className="absolute top-[20%] right-[8%] font-hand text-lg text-primary/[0.06] select-none pointer-events-none hidden xl:block">notes</div>
-      <div className="absolute bottom-32 left-12 font-hand text-2xl text-primary/[0.07] select-none pointer-events-none hidden lg:block animate-float" style={{ animationDelay: '3s' }}>◇</div>
-      <div className="absolute bottom-[20%] right-[12%] font-hand text-xl text-primary/[0.06] select-none pointer-events-none hidden xl:block">✦</div>
-
-      {/* Hero background illustration */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
+    <div className="min-h-[calc(100vh-3.5rem)] flex flex-col relative overflow-hidden">
+      {/* Full-bleed background illustration */}
+      <div className="absolute inset-0 z-0">
         <div
-          className="absolute inset-0 bg-center bg-cover bg-no-repeat opacity-70"
+          className="absolute inset-0 bg-center bg-cover bg-no-repeat"
           style={{ backgroundImage: `url(${heroBg})` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/10 via-background/40 to-background/95" />
+        {/* Soft fade at top and bottom for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-background/80" />
       </div>
 
       <section className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-20 sm:py-28 text-center max-w-2xl mx-auto">
-        {/* Brand logo area matching reference */}
+        {/* Diamond decorations */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, ease: 'easeOut' }}
-          className="mb-6 flex flex-col items-center"
+          transition={{ duration: 0.8 }}
+          className="mb-3 flex items-center gap-3"
         >
-          {/* Large Artlas wordmark with compass star */}
-          <div className="relative inline-flex items-baseline gap-1">
-            <span className="font-display text-5xl sm:text-6xl md:text-7xl tracking-[0.04em] text-foreground/85 font-medium">
-              Artlas
-            </span>
-            <span className="text-primary/50 text-xl sm:text-2xl ml-1">✦</span>
-          </div>
-          {/* "reimagined" handwritten script */}
-          <span className="font-hand text-xl sm:text-2xl text-primary/40 -mt-1 tracking-wide italic">
-            reimagined
-          </span>
+          <span className="text-primary/40 text-sm">◆</span>
+          <span className="text-primary/50 text-lg">◆</span>
+          <span className="text-primary/40 text-sm">◆</span>
         </motion.div>
+
+        {/* Artlas wordmark */}
+        <motion.h2
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="font-hand text-4xl sm:text-5xl text-foreground/80 tracking-[0.08em] mb-8"
+        >
+          Artlas
+        </motion.h2>
 
         {/* Main headline */}
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="font-display text-[2rem] sm:text-4xl md:text-5xl font-semibold text-foreground mb-4 leading-[1.1] tracking-tight"
+          className="font-display text-[2.5rem] sm:text-5xl md:text-6xl font-semibold text-foreground leading-[1.08] tracking-tight mb-5"
         >
-          Discover Cultural Journeys,<br />
-          <span className="relative inline-block">
-            Reimagined
-            <span className="absolute -bottom-1 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
-          </span>
+          Discover Cultural<br />Journeys
         </motion.h1>
 
         {/* Subtitle */}
@@ -109,7 +92,7 @@ const Index = () => {
           transition={{ duration: 0.6, delay: 0.35 }}
           className="text-muted-foreground max-w-md mb-3 text-base sm:text-lg leading-relaxed"
         >
-          AI-Powered Itineraries for the Curious Explorer
+          AI-curated itineraries shaped by your taste, time & location
         </motion.p>
 
         {/* Handwritten accent */}
@@ -147,20 +130,18 @@ const Index = () => {
           </div>
         </motion.div>
 
-        {/* Direction prompt with decorative arrows */}
+        {/* Direction prompt */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.6 }}
-          className="flex items-center gap-3 mb-8"
+          className="mb-8"
         >
-          <span className="w-8 h-px bg-border" />
-          <span className="font-hand text-lg text-muted-foreground">or pick a direction</span>
-          <span className="w-8 h-px bg-border" />
+          <span className="font-hand text-lg text-muted-foreground italic">or pick a direction</span>
         </motion.div>
 
-        {/* Category cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-xl">
+        {/* Category cards with watercolor icons */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 w-full max-w-xl">
           {categoryCards.map((card, i) => (
             <motion.button
               key={card.key}
@@ -168,25 +149,17 @@ const Index = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.65 + i * 0.08 }}
               onClick={() => navigate(`/keywords?category=${card.key}`)}
-              className="group relative p-5 rounded-lg border border-border bg-card/80 backdrop-blur-sm text-left hover-lift transition-all hover:border-primary/30"
+              className="group relative p-5 pb-4 rounded-xl border border-border bg-card/85 backdrop-blur-sm text-left hover-lift transition-all hover:border-primary/30 hover:shadow-md"
             >
-              <span className="text-lg block mb-3 font-hand text-primary/70">{card.emoji}</span>
-              <h3 className="font-display text-lg font-semibold mb-1">{card.title}</h3>
+              <div className="w-20 h-20 mx-auto mb-4 rounded-lg overflow-hidden">
+                <img src={card.icon} alt={card.title} className="w-full h-full object-contain" />
+              </div>
+              <h3 className="font-display text-base font-semibold mb-0.5">{card.title}</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">{card.description}</p>
-              <ArrowRight size={14} className="absolute top-5 right-4 text-muted-foreground/0 group-hover:text-primary transition-all duration-300" />
+              <ArrowRight size={14} className="absolute top-4 right-4 text-muted-foreground/0 group-hover:text-primary transition-all duration-300" />
             </motion.button>
           ))}
         </div>
-
-        {/* Footer note with decorative flourish */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 1.2 }}
-          className="mt-14 flex flex-col items-center gap-2"
-        >
-          <span className="text-primary/20 text-xs tracking-[0.4em]">· · ·</span>
-        </motion.div>
       </section>
 
       <LocationPrompt open={showLocation} onOpenChange={setShowLocation} />
