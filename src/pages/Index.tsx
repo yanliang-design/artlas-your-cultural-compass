@@ -107,13 +107,13 @@ const Index = () => {
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-              placeholder="Something quiet but powerful…"
+              placeholder="Find your rhythm in the city"
               className="pr-12 h-12 text-[15px] bg-white border-border rounded-lg shadow-sm"
             />
             <button
               onClick={handleSearch}
               disabled={!searchText.trim()}
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-md flex items-center justify-center transition-all bg-accent text-accent-foreground disabled:opacity-30 disabled:cursor-not-allowed hover:bg-accent/80"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-md flex items-center justify-center transition-all bg-primary text-primary-foreground disabled:opacity-30 disabled:cursor-not-allowed hover:bg-primary/80"
             >
               <Search size={16} />
             </button>
