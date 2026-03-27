@@ -126,20 +126,20 @@ const Results = () => {
                 More works at <span className="font-medium text-foreground">{expandedArtwork.museum}</span> that match your taste.
               </p>
 
-              <div className="nearby-cluster">
+              <div className="results-card-grid">
                 {nearbyArtworks.map((artwork, i) => {
                   const nearbyRotations = [1.5, -2, 1, -1.5];
                   return (
                     <div
                       key={artwork.id}
-                      className={`nearby-item ${i === 0 ? 'nearby-feature' : 'nearby-small'}`}
+                      className="results-card-item"
                     >
                       <ArtworkCard
                         artwork={artwork}
                         isSelected={!!selectedArtworks.find(a => a.id === artwork.id)}
                         onToggle={() => toggleArtwork(artwork)}
                         index={i}
-                        size={i === 0 ? 'md' : 'sm'}
+                        size="md"
                         rotation={nearbyRotations[i] || 0}
                       />
                     </div>

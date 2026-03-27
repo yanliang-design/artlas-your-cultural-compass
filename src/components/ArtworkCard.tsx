@@ -73,40 +73,29 @@ const ArtworkCard = ({ artwork, isSelected, onToggle, onContinue, index = 0, isE
             }`}
           />
 
-          {/* Heart badge — top right */}
-          <button
-            onClick={(e) => { e.stopPropagation(); onToggle(); }}
-            className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full flex items-center justify-center transition-all ${
-              isSelected
-                ? 'bg-primary text-primary-foreground scale-110 shadow-md'
-                : 'bg-white/80 text-muted-foreground hover:bg-primary hover:text-primary-foreground backdrop-blur-sm opacity-0 group-hover:opacity-100 shadow-sm'
-            }`}
-          >
-            <Heart size={14} fill={isSelected ? 'currentColor' : 'none'} />
-          </button>
         </div>
+
+        {/* Heart collect button — above image, top right */}
+        <button
+          onClick={(e) => { e.stopPropagation(); onToggle(); }}
+          className={`absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all ${
+            isSelected
+              ? 'bg-primary text-primary-foreground scale-110 shadow-md'
+              : 'bg-white/80 text-muted-foreground hover:bg-primary hover:text-primary-foreground backdrop-blur-sm opacity-0 group-hover:opacity-100 shadow-sm'
+          }`}
+        >
+          <Heart size={14} fill={isSelected ? 'currentColor' : 'none'} />
+        </button>
 
         {/* Title area below image — always visible */}
         <div className="px-3 py-2.5 bg-white">
-          <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0 flex-1">
-              <p className="font-hand text-sm font-semibold leading-tight truncate text-foreground">
-                {artwork.title}
-              </p>
-              <p className="text-[11px] text-muted-foreground mt-0.5 truncate italic">
-                {artwork.artist}
-              </p>
-            </div>
-            <button
-              onClick={(e) => { e.stopPropagation(); onToggle(); }}
-              className="flex-shrink-0 mt-0.5"
-            >
-              <Heart
-                size={16}
-                className={`transition-colors ${isSelected ? 'text-primary fill-primary' : 'text-muted-foreground/40 hover:text-primary'}`}
-                fill={isSelected ? 'currentColor' : 'none'}
-              />
-            </button>
+          <div className="min-w-0">
+            <p className="font-hand text-sm font-semibold leading-tight truncate text-foreground">
+              {artwork.title}
+            </p>
+            <p className="text-[11px] text-muted-foreground mt-0.5 truncate italic">
+              {artwork.artist}
+            </p>
           </div>
         </div>
 
