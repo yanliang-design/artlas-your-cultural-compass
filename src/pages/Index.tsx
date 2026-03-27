@@ -39,11 +39,23 @@ const Index = () => {
 
   return (
     <div className="min-h-[calc(100vh-3.5rem)] flex flex-col relative">
-      {/* Hand-drawn decorative elements */}
-      <div className="absolute top-16 left-8 font-hand text-4xl text-primary/[0.08] select-none pointer-events-none hidden lg:block animate-float">✧</div>
-      <div className="absolute top-[45%] right-6 font-hand text-3xl text-primary/[0.06] select-none pointer-events-none hidden lg:block" style={{ animationDelay: '1.5s' }}>～</div>
+      {/* Corner flourishes inspired by reference */}
+      <div className="absolute top-4 left-4 text-primary/[0.12] select-none pointer-events-none hidden md:block">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.5">
+          <path d="M2 40 Q2 2 40 2" strokeLinecap="round" />
+          <path d="M6 50 Q6 6 50 6" strokeLinecap="round" />
+        </svg>
+      </div>
+      <div className="absolute top-4 right-4 text-primary/[0.12] select-none pointer-events-none hidden md:block" style={{ transform: 'scaleX(-1)' }}>
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.5">
+          <path d="M2 40 Q2 2 40 2" strokeLinecap="round" />
+          <path d="M6 50 Q6 6 50 6" strokeLinecap="round" />
+        </svg>
+      </div>
+      {/* Subtle floating accents */}
+      <div className="absolute top-[25%] left-[10%] font-hand text-lg text-primary/[0.06] select-none pointer-events-none hidden xl:block">handn</div>
+      <div className="absolute top-[20%] right-[8%] font-hand text-lg text-primary/[0.06] select-none pointer-events-none hidden xl:block">notes</div>
       <div className="absolute bottom-32 left-12 font-hand text-2xl text-primary/[0.07] select-none pointer-events-none hidden lg:block animate-float" style={{ animationDelay: '3s' }}>◇</div>
-      <div className="absolute top-[25%] left-[15%] font-hand text-lg text-primary/[0.05] select-none pointer-events-none hidden xl:block">· · ·</div>
       <div className="absolute bottom-[20%] right-[12%] font-hand text-xl text-primary/[0.06] select-none pointer-events-none hidden xl:block">✦</div>
 
       {/* Hero background illustration */}
@@ -56,38 +68,36 @@ const Index = () => {
       </div>
 
       <section className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-20 sm:py-28 text-center max-w-2xl mx-auto">
-        {/* Brand logo area with decorative flourish */}
+        {/* Brand logo area matching reference */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, ease: 'easeOut' }}
-          className="mb-4 flex flex-col items-center"
+          className="mb-6 flex flex-col items-center"
         >
-          {/* Decorative compass motif */}
-          <span className="text-primary/30 text-2xl tracking-[0.5em] mb-2">✦ · ✦</span>
-          <span className="font-display text-2xl sm:text-3xl tracking-[0.15em] text-foreground/80 font-medium">
-            Artlas
+          {/* Large Artlas wordmark with compass star */}
+          <div className="relative inline-flex items-baseline gap-1">
+            <span className="font-display text-5xl sm:text-6xl md:text-7xl tracking-[0.04em] text-foreground/85 font-medium">
+              Artlas
+            </span>
+            <span className="text-primary/50 text-xl sm:text-2xl ml-1">✦</span>
+          </div>
+          {/* "reimagined" handwritten script */}
+          <span className="font-hand text-xl sm:text-2xl text-primary/40 -mt-1 tracking-wide italic">
+            reimagined
           </span>
         </motion.div>
-
-        {/* Decorative divider */}
-        <motion.div
-          initial={{ opacity: 0, scaleX: 0 }}
-          animate={{ opacity: 1, scaleX: 1 }}
-          transition={{ duration: 0.7, delay: 0.15 }}
-          className="w-24 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent mb-8"
-        />
 
         {/* Main headline */}
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="font-display text-[2.5rem] sm:text-5xl md:text-[3.75rem] font-semibold text-foreground mb-4 leading-[1.05] tracking-tight"
+          className="font-display text-[2rem] sm:text-4xl md:text-5xl font-semibold text-foreground mb-4 leading-[1.1] tracking-tight"
         >
-          Discover Cultural<br />
+          Discover Cultural Journeys,<br />
           <span className="relative inline-block">
-            Journeys
+            Reimagined
             <span className="absolute -bottom-1 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
           </span>
         </motion.h1>
