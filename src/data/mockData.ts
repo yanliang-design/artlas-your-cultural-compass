@@ -22,8 +22,21 @@ export interface Artwork {
   mode: 'precise' | 'balanced' | 'stretch';
   viewingTime?: string;
 }
+export interface Museum {
+  id: string;
+  name: string;
+  country: string;
+  city: string;
+  lat: number | string;
+  lng: number | string;
+  founded: string;
+  collectionSize: string;
+  website: string;
+  annualVisitors: string;
+  category: string;
+}
 
-export interface RouteStop {
+
   museum: string;
   address: string;
   artworks: Artwork[];
