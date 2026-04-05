@@ -152,29 +152,29 @@ const Results = () => {
             </div>
           </motion.div>
         )}
-
-        {/* Floating selection bar */}
-        {selectedArtworks.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-6xl px-6 sm:px-8 lg:px-12 flex justify-end"
-          >
-            <div className="bg-card/95 backdrop-blur-md text-foreground px-5 py-3 rounded-xl shadow-lg border border-border/50 flex items-center gap-4">
-              <span className="text-sm font-medium">
-                {selectedArtworks.length} {selectedArtworks.length === 1 ? 'artwork' : 'artworks'} collected
-              </span>
-              <button
-                onClick={() => navigate('/route')}
-                className="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors flex items-center gap-1.5"
-              >
-                Plan route <ArrowRight size={13} />
-              </button>
-            </div>
-          </motion.div>
-        )}
       </div>
+
+      {/* Floating selection bar — outside overflow container */}
+      {selectedArtworks.length > 0 && (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35 }}
+          className="fixed bottom-6 left-0 right-0 z-50 flex justify-center px-4"
+        >
+          <div className="bg-card/95 backdrop-blur-md text-foreground px-6 py-3.5 rounded-xl shadow-lg border border-border/50 flex items-center gap-4">
+            <span className="text-sm font-medium">
+              {selectedArtworks.length} {selectedArtworks.length === 1 ? 'artwork' : 'artworks'} collected
+            </span>
+            <button
+              onClick={() => navigate('/route')}
+              className="bg-primary text-primary-foreground px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors flex items-center gap-1.5"
+            >
+              Plan route <ArrowRight size={13} />
+            </button>
+          </div>
+        </motion.div>
+      )}
     </div>
   );
 };
