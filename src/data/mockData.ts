@@ -140,3 +140,11 @@ export const modeDescriptions = {
     whyCard: "Curated provocations. They push beyond your stated preferences because the most memorable art is often unexpected.",
   },
 };
+
+// External data from JSON files
+export const externalArtworks: Artwork[] = (externalArtworksData as any[]).map(a => ({
+  ...a,
+  mode: a.mode as 'precise' | 'balanced' | 'stretch',
+}));
+
+export const museums: Museum[] = museumsData as Museum[];
