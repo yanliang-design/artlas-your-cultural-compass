@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
+import SafeImage from '@/components/SafeImage';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Clock, MapPin, Download, Share2, Heart, Eye, Footprints, Train, Navigation } from 'lucide-react';
 import { motion } from 'framer-motion';

@@ -66,7 +66,7 @@ const ArtworkCard = ({ artwork, isSelected, onToggle, onContinue, index = 0, isE
             if (showExpanded) onToggle();
           }}
         >
-          <img
+          <SafeImage
             src={artwork.image}
             alt={artwork.title}
             className={`w-full h-full object-cover transition-transform duration-700 ${
