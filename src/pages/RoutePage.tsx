@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
+import SafeImage from '@/components/SafeImage';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Clock, MapPin, Download, Share2, Heart, Eye, Footprints, Train, Navigation } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -146,7 +147,7 @@ const RoutePage = () => {
               className="w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden border-2 border-card shadow-sm"
               style={{ transform: `rotate(${(i - 2) * 3}deg)` }}
             >
-              <img src={art.image} alt={art.title} className="w-full h-full object-cover" />
+              <SafeImage src={art.image} alt={art.title} className="w-full h-full object-cover" />
             </div>
           ))}
           {selectedArtworks.length > 5 && (
@@ -269,7 +270,7 @@ const RoutePage = () => {
                       >
                         <div className="flex gap-0">
                           <div className="w-28 sm:w-36 flex-shrink-0 relative">
-                            <img src={artwork.image} alt={artwork.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                            <SafeImage src={artwork.image} alt={artwork.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                             <span className="absolute bottom-1.5 left-1.5 text-[9px] bg-background/85 backdrop-blur-sm px-1.5 py-0.5 rounded-sm text-muted-foreground font-medium">
                               {timeStr}
                             </span>

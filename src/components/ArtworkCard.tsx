@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Heart, MapPin, Sparkles } from 'lucide-react';
+import SafeImage from '@/components/SafeImage';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { Artwork } from '@/data/mockData';
 import { useIsMobile } from '@/hooks/use-mobile';
@@ -65,7 +66,7 @@ const ArtworkCard = ({ artwork, isSelected, onToggle, onContinue, index = 0, isE
             if (showExpanded) onToggle();
           }}
         >
-          <img
+          <SafeImage
             src={artwork.image}
             alt={artwork.title}
             className={`w-full h-full object-cover transition-transform duration-700 ${
