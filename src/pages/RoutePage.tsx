@@ -147,7 +147,7 @@ const RoutePage = () => {
               className="w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden border-2 border-card shadow-sm"
               style={{ transform: `rotate(${(i - 2) * 3}deg)` }}
             >
-              <img src={art.image} alt={art.title} className="w-full h-full object-cover" />
+              <SafeImage src={art.image} alt={art.title} className="w-full h-full object-cover" />
             </div>
           ))}
           {selectedArtworks.length > 5 && (
