@@ -31,15 +31,15 @@ const Results = () => {
   }, [expandedArtwork]);
 
   return (
-    <div className="min-h-[calc(100vh-3.5rem)] relative pb-32">
+    <div className="min-h-[calc(100vh-3.5rem)] relative pb-32 overflow-x-hidden">
       {/* Watercolor gallery background */}
       <div className="absolute inset-0 z-0">
         <img src={resultsBg} alt="" className="w-full h-full object-cover opacity-30" />
         <div className="absolute inset-0 bg-background/70" />
       </div>
 
-      <div className="relative z-10 px-4 py-8 max-w-7xl mx-auto">
-        <button onClick={() => navigate('/')} className="flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors text-sm">
+      <div className="relative z-10 px-6 sm:px-8 lg:px-12 py-8 max-w-6xl mx-auto">
+        <button onClick={() => navigate('/')} className="flex items-center gap-2 text-muted-foreground hover:text-foreground mb-6 transition-colors text-sm">
           <ArrowLeft size={14} /> Back
         </button>
 
