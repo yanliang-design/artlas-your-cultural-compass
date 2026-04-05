@@ -22,7 +22,7 @@ const dwellTimes: Record<string, string> = { '1h': '45 min', '2-3h': '50 min', '
 
 const RoutePage = () => {
   const navigate = useNavigate();
-  const { selectedArtworks, saveRoute, clearSelection } = useApp();
+  const { selectedArtworks, saveRoute, clearSelection, selectedCity } = useApp();
   const { toast } = useToast();
   const [selectedDuration, setSelectedDuration] = useState('2-3h');
   const [saved, setSaved] = useState(false);
@@ -49,7 +49,7 @@ const RoutePage = () => {
     id: Date.now().toString(),
     name: `Art Route — ${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`,
     duration: durations.find(d => d.key === selectedDuration)?.label || '1 hour',
-    city: 'New York',
+    city: selectedCity || 'Unknown',
     stops: routeStops.map(([museum, artworks]) => ({
       museum,
       address: artworks[0].museumAddress,

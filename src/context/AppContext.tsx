@@ -19,6 +19,8 @@ interface AppContextType {
   setLocation: (loc: Location | null) => void;
   locationDenied: boolean;
   setLocationDenied: (denied: boolean) => void;
+  selectedCity: string;
+  setSelectedCity: (city: string) => void;
   preferences: Preferences;
   setPreferences: (prefs: Preferences) => void;
   selectedArtworks: Artwork[];
@@ -38,8 +40,13 @@ export const useApp = () => {
 };
 
 export const AppProvider = ({ children }: { children: ReactNode }) => {
-  const [location, setLocation] = useState<Location | null>(null);
+  const [location, setLocationState] = useState<Location | null>(null);
   const [locationDenied, setLocationDenied] = useState(false);
+  const [selectedCity, setSelectedCityState] = useState<string>(() => {
+    try {
+      return localStorage.getItem('artlas-city') || '';
+    } catch { return ''; }
+  });
   const [preferences, setPreferences] = useState<Preferences>({
     text: '', feelings: [], themes: [], types: [],
   });
@@ -50,6 +57,20 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
       return saved ? JSON.parse(saved) : [];
     } catch { return []; }
   });
+
+  // Persist selectedCity
+  const setSelectedCity = (city: string) => {
+    setSelectedCityState(city);
+    try { localStorage.setItem('artlas-city', city); } catch {}
+  };
+
+  // When location is set, also update selectedCity
+  const setLocation = (loc: Location | null) => {
+    setLocationState(loc);
+    if (loc?.city) {
+      setSelectedCity(loc.city);
+    }
+  };
 
   useEffect(() => {
     localStorage.setItem('artlas-routes', JSON.stringify(savedRoutes));
@@ -71,6 +92,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   return (
     <AppContext.Provider value={{
       location, setLocation, locationDenied, setLocationDenied,
+      selectedCity, setSelectedCity,
       preferences, setPreferences,
       selectedArtworks, toggleArtwork, clearSelection,
       savedRoutes, saveRoute, deleteRoute,

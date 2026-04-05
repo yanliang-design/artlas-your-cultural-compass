@@ -1,9 +1,10 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useApp } from '@/context/AppContext';
 import { allArtworks, modeDescriptions } from '@/data/mockData';
+import { getArtworksByCity, debugLocationFilter } from '@/lib/locationFilter';
 import ArtworkCard from '@/components/ArtworkCard';
 import type { Artwork } from '@/data/mockData';
 import resultsBg from '@/assets/results-bg.png';
@@ -12,16 +13,24 @@ type Mode = 'precise' | 'balanced' | 'stretch';
 
 const Results = () => {
   const navigate = useNavigate();
-  const { selectedArtworks, toggleArtwork } = useApp();
+  const { selectedArtworks, toggleArtwork, selectedCity } = useApp();
   const [mode, setMode] = useState<Mode>('precise');
   const [expandedArtwork, setExpandedArtwork] = useState<Artwork | null>(null);
   const nearbyRef = useRef<HTMLDivElement>(null);
 
-  const filteredArtworks = allArtworks.filter(a => a.mode === mode);
+  // Filter artworks by selected city; fall back to all if no city selected
+  const cityArtworks = useMemo(() => {
+    if (!selectedCity) return allArtworks;
+    debugLocationFilter(selectedCity);
+    const filtered = getArtworksByCity(selectedCity);
+    return filtered.length > 0 ? filtered : [];
+  }, [selectedCity]);
+
+  const filteredArtworks = cityArtworks.filter(a => a.mode === mode);
   const modeInfo = modeDescriptions[mode];
 
   const nearbyArtworks = expandedArtwork
-    ? allArtworks.filter(a => a.museum === expandedArtwork.museum && a.id !== expandedArtwork.id).slice(0, 4)
+    ? cityArtworks.filter(a => a.museum === expandedArtwork.museum && a.id !== expandedArtwork.id).slice(0, 4)
     : [];
 
   useEffect(() => {
@@ -52,7 +61,12 @@ const Results = () => {
         >
           <span className="font-hand text-base text-muted-foreground italic">~ curated for you ~</span>
           <h1 className="font-display text-3xl md:text-5xl font-semibold mb-2 tracking-tight text-foreground">Your art awaits</h1>
-          <p className="text-muted-foreground text-sm">Hover to explore, tap to collect.</p>
+          {selectedCity && (
+            <p className="text-muted-foreground text-sm flex items-center justify-center gap-1">
+              <MapPin size={12} /> Curated for <span className="font-medium text-foreground">{selectedCity}</span>
+            </p>
+          )}
+          {!selectedCity && <p className="text-muted-foreground text-sm">Hover to explore, tap to collect.</p>}
         </motion.div>
 
         {/* Mode switcher */}
@@ -82,23 +96,40 @@ const Results = () => {
         <p className="text-center text-sm text-muted-foreground mb-10 max-w-lg mx-auto leading-relaxed">{modeInfo.whyCard}</p>
 
         {/* Card grid */}
-        <div className="results-card-grid mb-10">
-          {filteredArtworks.map((artwork, i) => (
-            <div key={artwork.id} className="results-card-item">
-              <ArtworkCard
-                artwork={artwork}
-                isSelected={!!selectedArtworks.find(a => a.id === artwork.id)}
-                onToggle={() => toggleArtwork(artwork)}
-                onContinue={() => setExpandedArtwork(expandedArtwork?.id === artwork.id ? null : artwork)}
-                isExpanded={expandedArtwork?.id === artwork.id}
-                index={i}
-                scattered
-                size="md"
-                rotation={[-1.5, 1.2, -2, 2, -0.8, 0.7, 1, -1.5, 2, -0.5, 1.5, -1][i % 12]}
-              />
-            </div>
-          ))}
-        </div>
+        {filteredArtworks.length > 0 ? (
+          <div className="results-card-grid mb-10">
+            {filteredArtworks.map((artwork, i) => (
+              <div key={artwork.id} className="results-card-item">
+                <ArtworkCard
+                  artwork={artwork}
+                  isSelected={!!selectedArtworks.find(a => a.id === artwork.id)}
+                  onToggle={() => toggleArtwork(artwork)}
+                  onContinue={() => setExpandedArtwork(expandedArtwork?.id === artwork.id ? null : artwork)}
+                  isExpanded={expandedArtwork?.id === artwork.id}
+                  index={i}
+                  scattered
+                  size="md"
+                  rotation={[-1.5, 1.2, -2, 2, -0.8, 0.7, 1, -1.5, 2, -0.5, 1.5, -1][i % 12]}
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-20">
+            <p className="font-hand text-xl text-muted-foreground/60 mb-2">~ nothing here yet ~</p>
+            <p className="text-sm text-muted-foreground">
+              {selectedCity
+                ? `No artworks found in ${selectedCity}. Try another city.`
+                : 'Select a location to discover artworks.'}
+            </p>
+            <button
+              onClick={() => navigate('/')}
+              className="mt-4 text-sm text-primary hover:text-primary/80 transition-colors"
+            >
+              ← Choose a different city
+            </button>
+          </div>
+        )}
 
         {/* Similar works nearby */}
         {expandedArtwork && nearbyArtworks.length > 0 && (
