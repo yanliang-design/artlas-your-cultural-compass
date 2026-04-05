@@ -48,7 +48,7 @@ const Results = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="max-w-2xl mx-auto text-center mb-10"
+          className="max-w-2xl mx-auto text-center mb-8"
         >
           <span className="font-hand text-base text-muted-foreground italic">~ curated for you ~</span>
           <h1 className="font-display text-3xl md:text-5xl font-semibold mb-2 tracking-tight text-foreground">Your art awaits</h1>
