@@ -79,7 +79,7 @@ const Results = () => {
           </div>
         </motion.div>
 
-        <p className="text-center text-sm text-muted-foreground mb-14 max-w-lg mx-auto leading-relaxed">{modeInfo.whyCard}</p>
+        <p className="text-center text-sm text-muted-foreground mb-10 max-w-lg mx-auto leading-relaxed">{modeInfo.whyCard}</p>
 
         {/* Card grid */}
         <div className="results-card-grid mb-10">
