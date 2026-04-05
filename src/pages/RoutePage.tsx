@@ -49,7 +49,7 @@ const RoutePage = () => {
     id: Date.now().toString(),
     name: `Art Route — ${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`,
     duration: durations.find(d => d.key === selectedDuration)?.label || '1 hour',
-    city: 'New York',
+    city: selectedCity || 'Unknown',
     stops: routeStops.map(([museum, artworks]) => ({
       museum,
       address: artworks[0].museumAddress,
