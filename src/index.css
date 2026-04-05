@@ -128,22 +128,19 @@
   }
 }
 
-/* Results card grid — scattered editorial feel */
+/* Results card grid — 4 columns uniform */
 .results-card-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 2rem 1.5rem;
   align-items: start;
 }
 
-.results-card-item:nth-child(5n+1) {
+.results-card-item:nth-child(4n+1) {
   margin-top: 1.5rem;
 }
-.results-card-item:nth-child(5n+3) {
+.results-card-item:nth-child(4n+3) {
   margin-top: 2.5rem;
-}
-.results-card-item:nth-child(5n+5) {
-  margin-top: 0.5rem;
 }
 
 /* Nearby cluster — asymmetric mini curation */
