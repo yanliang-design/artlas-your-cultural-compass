@@ -31,15 +31,15 @@ const Results = () => {
   }, [expandedArtwork]);
 
   return (
-    <div className="min-h-[calc(100vh-3.5rem)] relative pb-32">
+    <div className="min-h-[calc(100vh-3.5rem)] relative pb-32 overflow-x-hidden">
       {/* Watercolor gallery background */}
       <div className="absolute inset-0 z-0">
         <img src={resultsBg} alt="" className="w-full h-full object-cover opacity-30" />
         <div className="absolute inset-0 bg-background/70" />
       </div>
 
-      <div className="relative z-10 px-4 py-8 max-w-7xl mx-auto">
-        <button onClick={() => navigate('/')} className="flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors text-sm">
+      <div className="relative z-10 px-6 sm:px-8 lg:px-12 py-8 max-w-6xl mx-auto">
+        <button onClick={() => navigate('/')} className="flex items-center gap-2 text-muted-foreground hover:text-foreground mb-6 transition-colors text-sm">
           <ArrowLeft size={14} /> Back
         </button>
 
@@ -48,7 +48,7 @@ const Results = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="max-w-2xl mx-auto text-center mb-10"
+          className="max-w-2xl mx-auto text-center mb-8"
         >
           <span className="font-hand text-base text-muted-foreground italic">~ curated for you ~</span>
           <h1 className="font-display text-3xl md:text-5xl font-semibold mb-2 tracking-tight text-foreground">Your art awaits</h1>
@@ -79,7 +79,7 @@ const Results = () => {
           </div>
         </motion.div>
 
-        <p className="text-center text-sm text-muted-foreground mb-14 max-w-lg mx-auto leading-relaxed">{modeInfo.whyCard}</p>
+        <p className="text-center text-sm text-muted-foreground mb-10 max-w-lg mx-auto leading-relaxed">{modeInfo.whyCard}</p>
 
         {/* Card grid */}
         <div className="results-card-grid mb-10">
@@ -107,7 +107,7 @@ const Results = () => {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
-            className="max-w-3xl mx-auto mb-10"
+            className="mb-10"
           >
             <div className="flex justify-center mb-4">
               <div className="w-px h-8 bg-gradient-to-b from-transparent via-border to-border" />
@@ -159,7 +159,7 @@ const Results = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35 }}
-            className="fixed bottom-6 left-0 right-0 flex justify-center z-50 px-4"
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-6xl px-6 sm:px-8 lg:px-12 flex justify-end"
           >
             <div className="bg-card/95 backdrop-blur-md text-foreground px-5 py-3 rounded-xl shadow-lg border border-border/50 flex items-center gap-4">
               <span className="text-sm font-medium">
