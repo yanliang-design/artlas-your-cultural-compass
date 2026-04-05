@@ -61,7 +61,12 @@ const Results = () => {
         >
           <span className="font-hand text-base text-muted-foreground italic">~ curated for you ~</span>
           <h1 className="font-display text-3xl md:text-5xl font-semibold mb-2 tracking-tight text-foreground">Your art awaits</h1>
-          <p className="text-muted-foreground text-sm">Hover to explore, tap to collect.</p>
+          {selectedCity && (
+            <p className="text-muted-foreground text-sm flex items-center justify-center gap-1">
+              <MapPin size={12} /> Curated for <span className="font-medium text-foreground">{selectedCity}</span>
+            </p>
+          )}
+          {!selectedCity && <p className="text-muted-foreground text-sm">Hover to explore, tap to collect.</p>}
         </motion.div>
 
         {/* Mode switcher */}
