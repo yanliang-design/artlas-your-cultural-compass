@@ -1,9 +1,10 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useApp } from '@/context/AppContext';
 import { allArtworks, modeDescriptions } from '@/data/mockData';
+import { getArtworksByCity, debugLocationFilter } from '@/lib/locationFilter';
 import ArtworkCard from '@/components/ArtworkCard';
 import type { Artwork } from '@/data/mockData';
 import resultsBg from '@/assets/results-bg.png';
@@ -12,16 +13,24 @@ type Mode = 'precise' | 'balanced' | 'stretch';
 
 const Results = () => {
   const navigate = useNavigate();
-  const { selectedArtworks, toggleArtwork } = useApp();
+  const { selectedArtworks, toggleArtwork, selectedCity } = useApp();
   const [mode, setMode] = useState<Mode>('precise');
   const [expandedArtwork, setExpandedArtwork] = useState<Artwork | null>(null);
   const nearbyRef = useRef<HTMLDivElement>(null);
 
-  const filteredArtworks = allArtworks.filter(a => a.mode === mode);
+  // Filter artworks by selected city; fall back to all if no city selected
+  const cityArtworks = useMemo(() => {
+    if (!selectedCity) return allArtworks;
+    debugLocationFilter(selectedCity);
+    const filtered = getArtworksByCity(selectedCity);
+    return filtered.length > 0 ? filtered : [];
+  }, [selectedCity]);
+
+  const filteredArtworks = cityArtworks.filter(a => a.mode === mode);
   const modeInfo = modeDescriptions[mode];
 
   const nearbyArtworks = expandedArtwork
-    ? allArtworks.filter(a => a.museum === expandedArtwork.museum && a.id !== expandedArtwork.id).slice(0, 4)
+    ? cityArtworks.filter(a => a.museum === expandedArtwork.museum && a.id !== expandedArtwork.id).slice(0, 4)
     : [];
 
   useEffect(() => {
