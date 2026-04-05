@@ -138,7 +138,10 @@ const Results = () => {
                         artwork={artwork}
                         isSelected={!!selectedArtworks.find(a => a.id === artwork.id)}
                         onToggle={() => toggleArtwork(artwork)}
+                        onContinue={() => setExpandedArtwork(expandedArtwork?.id === artwork.id ? null : artwork)}
+                        isExpanded={expandedArtwork?.id === artwork.id}
                         index={i}
+                        scattered
                         size="md"
                         rotation={nearbyRotations[i] || 0}
                       />

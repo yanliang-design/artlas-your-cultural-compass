@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Clock, MapPin, Download, Share2, Heart, Eye, Footprints, Train, Navigation } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -26,6 +26,10 @@ const RoutePage = () => {
   const [selectedDuration, setSelectedDuration] = useState('2-3h');
   const [saved, setSaved] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const museumGroups = useMemo(() => {
     const groups: Record<string, typeof selectedArtworks> = {};
