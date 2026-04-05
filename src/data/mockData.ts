@@ -36,7 +36,7 @@ export interface Museum {
   category: string;
 }
 
-
+export interface RouteStop {
   museum: string;
   address: string;
   artworks: Artwork[];
