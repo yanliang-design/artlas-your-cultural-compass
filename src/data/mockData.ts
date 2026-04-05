@@ -4,6 +4,8 @@ import artwork3 from '@/assets/artwork-3.jpg';
 import artwork4 from '@/assets/artwork-4.jpg';
 import artwork5 from '@/assets/artwork-5.jpg';
 import artwork6 from '@/assets/artwork-6.jpg';
+import externalArtworksData from '@/data/externalArtworks.json';
+import museumsData from '@/data/museums.json';
 
 export interface Artwork {
   id: string;
