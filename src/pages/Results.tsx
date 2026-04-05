@@ -159,7 +159,7 @@ const Results = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35 }}
-            className="fixed bottom-6 left-0 right-0 flex justify-center z-50 px-4"
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-6xl px-6 sm:px-8 lg:px-12 flex justify-end"
           >
             <div className="bg-card/95 backdrop-blur-md text-foreground px-5 py-3 rounded-xl shadow-lg border border-border/50 flex items-center gap-4">
               <span className="text-sm font-medium">
