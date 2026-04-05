@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { MapPin } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useApp } from '@/context/AppContext';
+import { getAvailableCities, getArtworksByCity } from '@/lib/locationFilter';
 
 interface LocationPromptProps {
   open: boolean;
@@ -16,11 +17,27 @@ const LocationPrompt = ({ open, onOpenChange }: LocationPromptProps) => {
   const [showManual, setShowManual] = useState(false);
   const [loading, setLoading] = useState(false);
 
+  // Top cities sorted by artwork count
+  const topCities = useMemo(() => {
+    const cities = getAvailableCities();
+    return cities
+      .map(c => ({ name: c, count: getArtworksByCity(c).length }))
+      .filter(c => c.count > 0)
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 8);
+  }, []);
+
+  const selectCity = (city: string) => {
+    setLocation({ lat: 0, lng: 0, city });
+    onOpenChange(false);
+  };
+
   const requestLocation = () => {
     setLoading(true);
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        setLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude, city: 'New York' });
+        // Default to nearest available city — for now pick first top city
+        setLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude, city: topCities[0]?.name || 'London' });
         setLoading(false);
         onOpenChange(false);
       },
@@ -34,8 +51,7 @@ const LocationPrompt = ({ open, onOpenChange }: LocationPromptProps) => {
 
   const handleManualSubmit = () => {
     if (manualCity.trim()) {
-      setLocation({ lat: 40.7128, lng: -74.006, city: manualCity.trim() });
-      onOpenChange(false);
+      selectCity(manualCity.trim());
     }
   };
 
@@ -50,6 +66,19 @@ const LocationPrompt = ({ open, onOpenChange }: LocationPromptProps) => {
           <p className="text-sm text-muted-foreground leading-relaxed">
             Your location helps us recommend nearby museums and galleries you can visit today.
           </p>
+
+          {/* Quick city picks */}
+          <div className="flex flex-wrap gap-2">
+            {topCities.map(c => (
+              <button
+                key={c.name}
+                onClick={() => selectCity(c.name)}
+                className="px-3 py-1.5 text-xs font-medium rounded-full border border-border bg-card hover:border-primary/40 hover:bg-primary/5 transition-all"
+              >
+                {c.name}
+              </button>
+            ))}
+          </div>
 
           {!showManual ? (
             <div className="space-y-3">
