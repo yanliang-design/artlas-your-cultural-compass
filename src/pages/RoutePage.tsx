@@ -27,6 +27,10 @@ const RoutePage = () => {
   const [saved, setSaved] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   const museumGroups = useMemo(() => {
     const groups: Record<string, typeof selectedArtworks> = {};
     selectedArtworks.forEach(a => {
