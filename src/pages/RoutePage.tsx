@@ -270,7 +270,7 @@ const RoutePage = () => {
                       >
                         <div className="flex gap-0">
                           <div className="w-28 sm:w-36 flex-shrink-0 relative">
-                            <img src={artwork.image} alt={artwork.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                            <SafeImage src={artwork.image} alt={artwork.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                             <span className="absolute bottom-1.5 left-1.5 text-[9px] bg-background/85 backdrop-blur-sm px-1.5 py-0.5 rounded-sm text-muted-foreground font-medium">
                               {timeStr}
                             </span>
