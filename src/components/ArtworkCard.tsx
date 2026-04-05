@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Heart, MapPin, Sparkles } from 'lucide-react';
+import SafeImage from '@/components/SafeImage';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { Artwork } from '@/data/mockData';
 import { useIsMobile } from '@/hooks/use-mobile';
