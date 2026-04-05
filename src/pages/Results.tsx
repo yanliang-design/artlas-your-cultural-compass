@@ -96,23 +96,40 @@ const Results = () => {
         <p className="text-center text-sm text-muted-foreground mb-10 max-w-lg mx-auto leading-relaxed">{modeInfo.whyCard}</p>
 
         {/* Card grid */}
-        <div className="results-card-grid mb-10">
-          {filteredArtworks.map((artwork, i) => (
-            <div key={artwork.id} className="results-card-item">
-              <ArtworkCard
-                artwork={artwork}
-                isSelected={!!selectedArtworks.find(a => a.id === artwork.id)}
-                onToggle={() => toggleArtwork(artwork)}
-                onContinue={() => setExpandedArtwork(expandedArtwork?.id === artwork.id ? null : artwork)}
-                isExpanded={expandedArtwork?.id === artwork.id}
-                index={i}
-                scattered
-                size="md"
-                rotation={[-1.5, 1.2, -2, 2, -0.8, 0.7, 1, -1.5, 2, -0.5, 1.5, -1][i % 12]}
-              />
-            </div>
-          ))}
-        </div>
+        {filteredArtworks.length > 0 ? (
+          <div className="results-card-grid mb-10">
+            {filteredArtworks.map((artwork, i) => (
+              <div key={artwork.id} className="results-card-item">
+                <ArtworkCard
+                  artwork={artwork}
+                  isSelected={!!selectedArtworks.find(a => a.id === artwork.id)}
+                  onToggle={() => toggleArtwork(artwork)}
+                  onContinue={() => setExpandedArtwork(expandedArtwork?.id === artwork.id ? null : artwork)}
+                  isExpanded={expandedArtwork?.id === artwork.id}
+                  index={i}
+                  scattered
+                  size="md"
+                  rotation={[-1.5, 1.2, -2, 2, -0.8, 0.7, 1, -1.5, 2, -0.5, 1.5, -1][i % 12]}
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-20">
+            <p className="font-hand text-xl text-muted-foreground/60 mb-2">~ nothing here yet ~</p>
+            <p className="text-sm text-muted-foreground">
+              {selectedCity
+                ? `No artworks found in ${selectedCity}. Try another city.`
+                : 'Select a location to discover artworks.'}
+            </p>
+            <button
+              onClick={() => navigate('/')}
+              className="mt-4 text-sm text-primary hover:text-primary/80 transition-colors"
+            >
+              ← Choose a different city
+            </button>
+          </div>
+        )}
 
         {/* Similar works nearby */}
         {expandedArtwork && nearbyArtworks.length > 0 && (
