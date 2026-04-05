@@ -22,7 +22,7 @@ const dwellTimes: Record<string, string> = { '1h': '45 min', '2-3h': '50 min', '
 
 const RoutePage = () => {
   const navigate = useNavigate();
-  const { selectedArtworks, saveRoute, clearSelection } = useApp();
+  const { selectedArtworks, saveRoute, clearSelection, selectedCity } = useApp();
   const { toast } = useToast();
   const [selectedDuration, setSelectedDuration] = useState('2-3h');
   const [saved, setSaved] = useState(false);
