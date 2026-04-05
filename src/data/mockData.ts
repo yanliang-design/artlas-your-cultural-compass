@@ -4,6 +4,8 @@ import artwork3 from '@/assets/artwork-3.jpg';
 import artwork4 from '@/assets/artwork-4.jpg';
 import artwork5 from '@/assets/artwork-5.jpg';
 import artwork6 from '@/assets/artwork-6.jpg';
+import externalArtworksData from '@/data/externalArtworks.json';
+import museumsData from '@/data/museums.json';
 
 export interface Artwork {
   id: string;
@@ -19,6 +21,19 @@ export interface Artwork {
   whyAppeared: string;
   mode: 'precise' | 'balanced' | 'stretch';
   viewingTime?: string;
+}
+export interface Museum {
+  id: string;
+  name: string;
+  country: string;
+  city: string;
+  lat: number | string;
+  lng: number | string;
+  founded: string;
+  collectionSize: string;
+  website: string;
+  annualVisitors: string;
+  category: string;
 }
 
 export interface RouteStop {
@@ -125,3 +140,11 @@ export const modeDescriptions = {
     whyCard: "Curated provocations. They push beyond your stated preferences because the most memorable art is often unexpected.",
   },
 };
+
+// External data from JSON files
+export const externalArtworks: Artwork[] = (externalArtworksData as any[]).map(a => ({
+  ...a,
+  mode: a.mode as 'precise' | 'balanced' | 'stretch',
+}));
+
+export const museums: Museum[] = museumsData as Museum[];
