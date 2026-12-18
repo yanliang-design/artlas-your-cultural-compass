@@ -166,10 +166,10 @@ export function generateRoutePDF(route: SavedRoute, durationKey: string) {
         doc.text(art.museumFloor, M + 5, y + 25);
       }
 
-      // Why note
+      // Catalogue description
       doc.setFontSize(7);
-      doc.setFont('helvetica', 'italic');
-      const noteLines = doc.splitTextToSize(art.whyAppeared, cw - 12);
+      doc.setFont('helvetica', 'normal');
+      const noteLines = doc.splitTextToSize(art.description || '', cw - 12);
       doc.text(noteLines.slice(0, 2), M + 5, y + 31);
 
       y += cardH + 4;

@@ -95,7 +95,7 @@ const ArtworkCard = ({ artwork, isSelected, onToggle, onContinue, index = 0, isE
               {artwork.title}
             </p>
             <p className="text-[11px] text-muted-foreground mt-0.5 truncate italic">
-              {artwork.artist}
+              {[artwork.artist, artwork.year].filter(Boolean).join(", ")}
             </p>
           </div>
         </div>
@@ -120,17 +120,16 @@ const ArtworkCard = ({ artwork, isSelected, onToggle, onContinue, index = 0, isE
                   ))}
                 </div>
 
-                <p className="text-xs text-muted-foreground">
-                  {artwork.artist}, {artwork.year}
-                </p>
                 <p className="text-[10px] text-muted-foreground flex items-center gap-1">
                   <MapPin size={8} /> {artwork.museum}
                 </p>
 
-                {/* Why matched */}
-                <p className="text-[10px] leading-relaxed pt-1.5 italic text-muted-foreground/80 border-t border-border/50">
-                  {artwork.whyAppeared}
-                </p>
+                {/* Artwork context from the catalogue */}
+                {artwork.description && (
+                  <p className="text-[11px] leading-relaxed pt-1.5 text-muted-foreground border-t border-border/50">
+                    {artwork.description}
+                  </p>
+                )}
               </div>
 
               {/* Similar nearby */}
@@ -144,7 +143,7 @@ const ArtworkCard = ({ artwork, isSelected, onToggle, onContinue, index = 0, isE
                   }`}
                 >
                   <Sparkles size={10} />
-                  {isExpanded ? 'Showing similar nearby' : 'Similar nearby'}
+                  {isExpanded ? 'Showing more at this museum' : 'More at this museum'}
                 </button>
               )}
             </motion.div>

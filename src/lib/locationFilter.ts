@@ -42,6 +42,16 @@ export const getArtworksByCity = (city: string): Artwork[] => {
   return allArtworks.filter(a => museumIds.has(a.museumId));
 };
 
+/** More works at the same venue, without repeating the visible gallery. */
+export const getAdditionalMuseumArtworks = (
+  artworks: Artwork[],
+  selected: Artwork,
+  visibleMode: Artwork['mode'],
+): Artwork[] =>
+  artworks.filter(a =>
+    a.museumId === selected.museumId && a.id !== selected.id && a.mode !== visibleMode
+  ).slice(0, 4);
+
 /** Debug helper — logs filter results in dev mode */
 export const debugLocationFilter = (city: string) => {
   if (import.meta.env.DEV) {

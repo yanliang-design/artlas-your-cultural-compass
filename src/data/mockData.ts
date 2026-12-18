@@ -13,7 +13,6 @@ export interface Artwork {
   image: string;
   tags: string[];
   description: string;
-  whyAppeared: string;
   mode: 'precise' | 'balanced' | 'stretch';
   viewingTime?: string;
 }
@@ -80,30 +79,10 @@ const museumMap = new Map(museums.map(m => [m.id, m]));
 // Mode assignment based on index distribution
 const modes: Array<'precise' | 'balanced' | 'stretch'> = ['precise', 'balanced', 'stretch'];
 
-// Context templates for whyAppeared
-const whyTemplates: Record<string, string[]> = {
-  precise: [
-    "This closely matches the themes and feelings you described.",
-    "Your preferences point directly to this work's style and mood.",
-    "A natural fit for the aesthetic sensibility you've expressed.",
-  ],
-  balanced: [
-    "This blends your taste with a gentle surprise.",
-    "A bridge between what you love and something new to explore.",
-    "Familiar enough to feel right, different enough to intrigue.",
-  ],
-  stretch: [
-    "This pushes beyond your usual preferences — in the best way.",
-    "A curated provocation designed to expand your horizons.",
-    "The most memorable art is often the most unexpected.",
-  ],
-};
-
 // Convert raw JSON artworks to internal Artwork interface
-export const allArtworks: Artwork[] = (artworksData as any[]).map((a, i) => {
+export const allArtworks: Artwork[] = artworksData.map((a, i) => {
   const museum = museumMap.get(a.museumId);
   const mode = modes[i % 3];
-  const templates = whyTemplates[mode];
   const tags = a.themes ? a.themes.split(',').map((t: string) => t.trim()).filter(Boolean) : [];
 
   return {
@@ -117,7 +96,6 @@ export const allArtworks: Artwork[] = (artworksData as any[]).map((a, i) => {
     image: a.image || '/placeholder.svg',
     tags,
     description: a.description || '',
-    whyAppeared: templates[i % templates.length],
     mode,
     viewingTime: `${8 + (i % 5) * 2} min`,
   };

@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useApp } from '@/context/AppContext';
 import { allArtworks, modeDescriptions } from '@/data/mockData';
-import { getArtworksByCity, debugLocationFilter } from '@/lib/locationFilter';
+import { getArtworksByCity, debugLocationFilter, getAdditionalMuseumArtworks } from '@/lib/locationFilter';
 import ArtworkCard from '@/components/ArtworkCard';
 import type { Artwork } from '@/data/mockData';
 import resultsBg from '@/assets/results-bg.png';
@@ -30,7 +30,7 @@ const Results = () => {
   const modeInfo = modeDescriptions[mode];
 
   const nearbyArtworks = expandedArtwork
-    ? cityArtworks.filter(a => a.museum === expandedArtwork.museum && a.id !== expandedArtwork.id).slice(0, 4)
+    ? getAdditionalMuseumArtworks(cityArtworks, expandedArtwork, mode)
     : [];
 
   useEffect(() => {
@@ -104,7 +104,9 @@ const Results = () => {
                   artwork={artwork}
                   isSelected={!!selectedArtworks.find(a => a.id === artwork.id)}
                   onToggle={() => toggleArtwork(artwork)}
-                  onContinue={() => setExpandedArtwork(expandedArtwork?.id === artwork.id ? null : artwork)}
+                  onContinue={getAdditionalMuseumArtworks(cityArtworks, artwork, mode).length
+                    ? () => setExpandedArtwork(expandedArtwork?.id === artwork.id ? null : artwork)
+                    : undefined}
                   isExpanded={expandedArtwork?.id === artwork.id}
                   index={i}
                   scattered
@@ -131,7 +133,7 @@ const Results = () => {
           </div>
         )}
 
-        {/* Similar works nearby */}
+        {/* More works at this museum */}
         {expandedArtwork && nearbyArtworks.length > 0 && (
           <motion.div
             ref={nearbyRef}
@@ -146,7 +148,7 @@ const Results = () => {
 
             <div className="relative">
               <div className="flex items-center gap-3 mb-5">
-                <span className="editorial-label">Similar works nearby</span>
+                <span className="editorial-label">More works at this museum</span>
                 <span className="flex-1 h-px bg-border" />
                 <button onClick={() => setExpandedArtwork(null)} className="text-[10px] text-muted-foreground hover:text-foreground transition-colors uppercase tracking-wider font-medium">
                   Close
@@ -154,7 +156,7 @@ const Results = () => {
               </div>
 
               <p className="text-xs text-muted-foreground mb-5 max-w-sm">
-                More works at <span className="font-medium text-foreground">{expandedArtwork.museum}</span> that match your taste.
+                More works at <span className="font-medium text-foreground">{expandedArtwork.museum}</span> to explore.
               </p>
 
               <div className="results-card-grid">
@@ -169,8 +171,6 @@ const Results = () => {
                         artwork={artwork}
                         isSelected={!!selectedArtworks.find(a => a.id === artwork.id)}
                         onToggle={() => toggleArtwork(artwork)}
-                        onContinue={() => setExpandedArtwork(expandedArtwork?.id === artwork.id ? null : artwork)}
-                        isExpanded={expandedArtwork?.id === artwork.id}
                         index={i}
                         scattered
                         size="md"

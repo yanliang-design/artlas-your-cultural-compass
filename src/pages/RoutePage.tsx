@@ -288,9 +288,11 @@ const RoutePage = () => {
                                 </span>
                               )}
                             </div>
-                            <p className="text-[11px] text-muted-foreground/70 leading-relaxed italic pt-1.5 border-t border-border/50 mt-1.5">
-                              {artwork.whyAppeared}
-                            </p>
+                            {artwork.description && (
+                              <p className="text-[11px] text-muted-foreground leading-relaxed pt-1.5 border-t border-border/50 mt-1.5">
+                                {artwork.description}
+                              </p>
+                            )}
                           </div>
                         </div>
                       </motion.div>
